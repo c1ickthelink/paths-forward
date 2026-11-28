@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T19:57+00:00",
+ "updated": "2026-11-28T18:57+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -216,16 +216,6 @@
    "kind": "research",
    "tags": [
     "ai"
-   ]
-  },
-  {
-   "title": "Jensen Huang's Nvidia Return and China's Efforts to Recruit US Troops and Steal Secrets",
-   "url": "https://www.military.com/jensen-huang-nvidia-return-and-china-efforts-recruit-us-troops-steal-secrets",
-   "date": "2026-11-24",
-   "source": "Military.com",
-   "kind": "news",
-   "tags": [
-    "military"
    ]
   },
   {
@@ -574,17 +564,6 @@
     "college",
     "technical"
    ]
-  },
-  {
-   "title": "TCSG Approves $1.5 Million for New Dodge County College & Career Academy",
-   "url": "https://www.tcsg.edu/tcsg-approves-1-5-million-for-new-dodge-county-college-career-academy-2/",
-   "date": "2026-09-14",
-   "source": "Technical College System of Georgia",
-   "kind": "georgia",
-   "tags": [
-    "college",
-    "technical"
-   ]
   }
  ],
  "sources": [
@@ -606,7 +585,7 @@
   {
    "name": "Technical College System of Georgia",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "U.S. Department of Labor news",
@@ -621,7 +600,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "Air & Space Forces Magazine",
