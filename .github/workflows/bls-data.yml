@@ -1,0 +1,25 @@
+name: Refresh BLS wage data
+
+on:
+  workflow_dispatch:   # run manually from the Actions tab once a year, after BLS publishes new May estimates
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull OEWS wages from the BLS API
+        run: python3 scripts/fetch_bls_oews.py
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Refresh BLS wage data"
+          git pull --rebase origin main
+          git push
