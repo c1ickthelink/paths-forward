@@ -109,7 +109,7 @@ ul.clean{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .grade h3{display:flex;align-items:center;gap:10px}
 .grade .band{font-size:13px;color:var(--muted);font-weight:600}
 .numrows{display:flex;flex-direction:column}
-.numrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.numrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .numrow:last-child{border-bottom:0}
 .numrow .v{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
 .numrow .n{font-size:14px;color:var(--muted)}
@@ -127,10 +127,8 @@ sup a{text-decoration:none;font-size:11px;font-weight:700}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--b:#f0a54a}}
 :root[data-theme="dark"]{--b:#f0a54a}
 .calc-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-.prof{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--a)}
-.prof.b{border-top-color:var(--b)}
-.prof h3 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:8px}
-.prof.b h3 .dot{background:var(--b)}
+.prof{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--sc)}
+.prof h3{display:flex;align-items:center}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 12px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 label.f span.h{font-weight:400;color:var(--muted);font-size:12px}
@@ -142,12 +140,11 @@ legend{font-size:13px;font-weight:700;color:var(--muted);padding:0 6px}
 .globals{display:flex;gap:16px;flex-wrap:wrap;align-items:end}
 .globals label.f{min-width:170px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;max-width:420px}
-.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .res{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
 .res .k{font-size:13px;color:var(--muted);font-weight:600}
 .res .row{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;margin-top:6px}
-.res .row b{font-family:var(--display)}
-.ka{color:var(--a)} .kb{color:var(--b)}
+.res .row b{font-family:var(--display);white-space:nowrap}
 .insight{font-size:17px;max-width:75ch}
 /* News */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -161,7 +158,41 @@ legend{font-size:13px;font-weight:700;color:var(--muted);padding:0 6px}
 .ni .m{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .outlook{border-left:4px solid var(--b);background:var(--surface);border-radius:0 12px 12px 0;padding:16px 18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-@media (prefers-reduced-motion: reduce){a.card{transition:none}a.card:hover{transform:none}}
+/* Chart series: a 3-slot categorical set validated all-pairs for color-vision deficiency, light and dark.
+   Slot 1 blue = career-specific / profile A, slot 2 orange = STEM / profile B, slot 3 aqua = liberal arts / profile C. */
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--axis:#b3bfba}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#338ced;--s2:#e76624;--s3:#00a888;--axis:#46534e}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--axis:#46534e}
+.key{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--sc,var(--accent));vertical-align:middle;margin-right:7px;flex:none}
+.key.dot{width:10px;height:10px;border-radius:50%}
+.chartscroll{overflow-x:auto}
+.chartbox{position:relative;min-width:600px}
+.chartbox svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:14px;min-width:220px;max-width:300px;z-index:5;opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+.tip .tt{font-weight:700;margin-bottom:2px}
+.tip .sub{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center}
+.tip .tr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:3px}
+.tip .tr .n{color:var(--muted)}
+.tip .tr b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;border-top:4px solid var(--sc);display:flex;flex-direction:column;gap:14px}
+.sidehead{display:flex;align-items:center;gap:4px}
+.sidehead h2{margin-right:auto}
+.side .hl{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.1}
+.side .arrow{color:var(--muted);font-weight:500;font-size:22px}
+.side .tablewrap{border-radius:10px}
+table.mini{min-width:0;font-size:14px}
+table.mini th,table.mini td{padding:8px 8px}
+table.mini th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;line-height:1.25}
+table.majors{min-width:760px}
+th.r,td.r{text-align:right}
+th button.sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-transform:uppercase;letter-spacing:.05em}
+th button.sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+th .arr{font-size:10px}
+tr.allrow td{font-weight:700;background:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){a.card{transition:none}a.card:hover{transform:none}.tip{transition:none}}
 </style>
 </head>
 <body>
@@ -191,7 +222,7 @@ const SOURCES = {
   bls_hsgec: {title:"BLS, College Enrollment and Work Activity of Recent High School Graduates, 2024", url:"https://www.bls.gov/news.release/hsgec.nr0.htm", year:"Oct 2024", note:"Recent high school graduates ages 16–24."},
   nsc_completion: {title:"National Student Clearinghouse, Yearly Progress and Completion (Dec 2025)", url:"https://www.studentclearinghouse.org/news/college-completion-rates-edge-upward/", year:"Fall 2019 cohort", note:"Completion = any undergraduate certificate, associate or bachelor's within six years, at any institution."},
   nyfed: {title:"Federal Reserve Bank of New York, The Labor Market for Recent College Graduates", url:"https://www.newyorkfed.org/research/college-labor-market", year:"Q2 2026", note:"Grads ages 22–27 with a bachelor's or higher. Underemployed = working in a job that typically doesn't require a degree. Updated quarterly."},
-  debt: {title:"LendingTree analysis of College Board / NPSAS data (via MoneyLion, 2026)", url:"https://www.moneylion.com/learn/debt/student-loans/what-is-the-average-student-loan-debt", year:"Class of 2024", note:"Average among bachelor's recipients who borrowed (about 47% did). Secondary compilation; swap for College Board Trends in Student Aid directly."},
+  debt: {short:"LendingTree analysis of College Board data", title:"LendingTree analysis of College Board / NPSAS data (via MoneyLion, 2026)", url:"https://www.moneylion.com/learn/debt/student-loans/what-is-the-average-student-loan-debt", year:"Class of 2024", note:"Average among bachelor's recipients who borrowed (about 47% did). Secondary compilation; swap for College Board Trends in Student Aid directly."},
   cb_tuition: {title:"College Board, Trends in College Pricing 2024 (as compiled)", url:"https://research.collegeboard.org/trends/college-pricing", year:"2024–25", note:"National published tuition and fees. Georgia figures and HOPE/Zell coverage still to add."},
   bls_bed: {title:"BLS Business Employment Dynamics, establishment age and survival", url:"https://www.bls.gov/bdm/bdmage.htm", year:"Cohort opened Mar 2020", note:"An establishment 'closing' includes owners who retire, sell or move, not only failures."},
   oews_trades: {title:"BLS Occupational Employment and Wage Statistics, May 2025 (electricians, plumbers, HVAC)", url:"https://www.bls.gov/oes/current/oes472111.htm", year:"May 2025", note:"National medians. Georgia medians to add from GA DOL / OEWS state tables."},
@@ -202,7 +233,9 @@ const SOURCES = {
   rmc: {title:"FedTools analysis of 2026 DFAS tables, Regular Military Compensation example", url:"https://www.fedtools.com/calculators/military-pay-calculator/rank/e-4", year:"2026", note:"E-4, 4 years of service, national-average housing allowance. Secondary calculation; use the DFAS RMC calculator for exact figures."},
   gsfc_de: {title:"Georgia Student Finance Commission, Dual Enrollment (2026–27)", url:"https://gsfc.georgia.gov/node/711", year:"2026–27", note:"Grades 10–12; covers tuition, mandatory fees, required books; 30 credit-hour funding cap."},
   publix: {title:"Publix Jobs, '9 reasons to work at Publix'", url:"https://jobs.publix.com/2023/02/06/9-reasons-to-work-at-publix", year:"2023", note:"Company's own description of promote-from-within and stock ownership."},
-  cfa: {title:"Chick-fil-A press room, 2026 scholarships and 2027 applications", url:"https://www.chick-fil-a.com/press-room/2027-chick-fil-a-scholarship-applications-open", year:"2026", note:"Company's own figures."}
+  cfa: {title:"Chick-fil-A press room, 2026 scholarships and 2027 applications", url:"https://www.chick-fil-a.com/press-room/2027-chick-fil-a-scholarship-applications-open", year:"2026", note:"Company's own figures."},
+  nyfed_majors: {short:"NY Fed outcomes by major", title:"Federal Reserve Bank of New York, The Labor Market for Recent College Graduates: outcomes by major", url:"https://www.newyorkfed.org/research/college-labor-market", year:"2024 data (Feb 2026 release)", note:"73 majors, from the American Community Survey. Unemployment and underemployment are for grads ages 22–27; pay is the median for full-time workers with only a bachelor's degree (early career 22–27, mid-career 35–45); graduate-degree share is for bachelor's holders 25–65. 'Middle major' figures and the STEM / liberal arts / career-specific grouping are our own summary of this table."},
+  nces_stem: {short:"NCES STEM attrition study", title:"NCES, STEM Attrition: College Students' Paths Into and Out of STEM Fields (summarized by New America)", url:"https://www.newamerica.org/insights/stem-attrition-college-students-paths-into-and-out-of-stem-fields/", year:"2003–09 cohort", note:"Beginning bachelor's students who entered a STEM major: 48% had left STEM by 2009, about half by switching majors and half by leaving college. Non-STEM fields lost students at similar rates. An older study; newer national figures are not yet in this prototype."}
 };
 
 const HEADLINES = [
@@ -219,31 +252,153 @@ const EDPAYS = [
   ["Associate",1135],["Some college, no degree",1062],["High school diploma",966],["No diploma",770]
 ];
 
+/* NY Fed, The Labor Market for Recent College Graduates: outcomes by major.
+   February 2026 release, 2024 American Community Survey data. 73 majors.
+   [major, field, unemployment %, underemployment %, early-career median pay, mid-career median pay, % with a graduate degree]
+   Rates: grads 22-27. Pay: full-time workers with ONLY a bachelor's degree (early 22-27, mid 35-45).
+   Grad share: bachelor's holders 25-65. The field and STEM / liberal arts / career-specific grouping is ours. */
+const MAJORS = [
+  ["Computer Engineering", "Engineering", 7.8, 15.8, 90000, 131000, 39.4],
+  ["Aerospace Engineering", "Engineering", 2.2, 14.7, 85000, 130000, 45.5],
+  ["Chemical Engineering", "Engineering", 4.7, 17.9, 85000, 135000, 48.1],
+  ["Industrial Engineering", "Engineering", 4.2, 31.7, 83000, 100000, 40.6],
+  ["Electrical Engineering", "Engineering", 3.2, 21.1, 82000, 123000, 47.7],
+  ["Mechanical Engineering", "Engineering", 4.4, 20.1, 80000, 120000, 39.1],
+  ["General Engineering", "Engineering", 4.5, 31.1, 75000, 105000, 37.1],
+  ["Civil Engineering", "Engineering", 2.3, 15.6, 75000, 115000, 37.1],
+  ["Miscellaneous Engineering", "Engineering", 3.7, 26.4, 75000, 105000, 46.3],
+  ["Engineering Technologies", "Engineering", 1.7, 44.4, 65000, 104000, 27.9],
+  ["Computer Science", "Computing & math", 7.0, 19.1, 87000, 120000, 32.7],
+  ["Mathematics", "Computing & math", 5.8, 26.2, 70000, 100000, 51.3],
+  ["Information Systems & Management", "Computing & math", 6.0, 25.6, 67000, 100000, 27.9],
+  ["Physics", "Natural sciences", 6.6, 29.1, 67000, 105000, 67.3],
+  ["Miscellaneous Physical Sciences", "Natural sciences", 2.5, 22.5, 60000, 81000, 54.0],
+  ["Biochemistry", "Natural sciences", 2.7, 42.0, 52000, 100000, 71.9],
+  ["Environmental Studies", "Natural sciences", 6.3, 50.5, 50000, 80000, 31.9],
+  ["Chemistry", "Natural sciences", 4.3, 42.8, 50000, 86000, 67.5],
+  ["Earth Sciences", "Natural sciences", 3.8, 31.4, 50000, 75000, 45.6],
+  ["Animal and Plant Sciences", "Natural sciences", 2.5, 53.5, 46600, 79000, 36.6],
+  ["Miscellaneous Biological Science", "Natural sciences", 4.4, 46.9, 46000, 80000, 59.5],
+  ["Biology", "Natural sciences", 4.3, 51.1, 45000, 83000, 64.0],
+  ["Interdisciplinary Studies", "Humanities & arts", 3.9, 45.2, 52000, 80000, 40.4],
+  ["Philosophy", "Humanities & arts", 5.1, 47.1, 52000, 80000, 56.9],
+  ["Foreign Language", "Humanities & arts", 1.6, 54.0, 48000, 77000, 53.1],
+  ["English Language", "Humanities & arts", 6.1, 48.5, 48000, 76000, 46.2],
+  ["History", "Humanities & arts", 4.3, 50.1, 47500, 80000, 51.4],
+  ["Liberal Arts", "Humanities & arts", 3.8, 54.6, 45000, 75000, 30.9],
+  ["Art History", "Humanities & arts", 6.7, 45.3, 45000, 91000, 47.8],
+  ["Fine Arts", "Humanities & arts", 7.7, 58.9, 45000, 72000, 22.5],
+  ["Performing Arts", "Humanities & arts", 7.0, 63.9, 44000, 75000, 38.4],
+  ["Theology and Religion", "Humanities & arts", 3.1, 47.5, 41600, 66000, 46.4],
+  ["Economics", "Social sciences", 3.5, 33.1, 72000, 115000, 41.6],
+  ["International Affairs", "Social sciences", 6.1, 45.2, 64000, 90000, 46.3],
+  ["Public Policy and Law", "Social sciences", 2.2, 45.5, 55000, 80000, 47.0],
+  ["Ethnic Studies", "Social sciences", 4.9, 49.6, 52000, 90000, 51.2],
+  ["Political Science", "Social sciences", 4.5, 48.7, 52000, 100000, 52.7],
+  ["Geography", "Social sciences", 1.6, 43.0, 50000, 88000, 34.7],
+  ["Sociology", "Social sciences", 4.6, 52.0, 49900, 79000, 39.1],
+  ["General Social Sciences", "Social sciences", 2.3, 38.0, 45200, 75000, 39.3],
+  ["Psychology", "Social sciences", 5.0, 48.3, 45000, 72000, 51.9],
+  ["Anthropology", "Social sciences", 7.9, 55.3, 45000, 65000, 48.2],
+  ["Communications", "Communications", 3.9, 53.0, 52000, 88000, 24.7],
+  ["Mass Media", "Communications", 5.2, 52.1, 50000, 80000, 19.3],
+  ["Journalism", "Communications", 2.3, 43.3, 49000, 87000, 26.3],
+  ["Nursing", "Health", 2.1, 12.8, 70000, 87000, 30.3],
+  ["Medical Technicians", "Health", 6.2, 47.0, 62000, 80000, 24.7],
+  ["Nutrition Sciences", "Health", 4.5, 48.3, 50000, 70000, 50.6],
+  ["Health Services", "Health", 3.8, 45.1, 50000, 67000, 52.9],
+  ["Treatment Therapy", "Health", 2.6, 39.1, 50000, 70000, 53.4],
+  ["Pharmacy", "Health", 5.6, 30.5, 40000, 85000, 67.4],
+  ["Business Analytics", "Business", 5.0, 28.7, 72000, 109000, 26.7],
+  ["Finance", "Business", 2.8, 27.8, 70000, 112000, 31.5],
+  ["Accounting", "Business", 2.6, 21.2, 68000, 97000, 33.7],
+  ["Advertising and Public Relations", "Business", 5.7, 38.1, 60000, 92000, 22.8],
+  ["General Business", "Business", 4.3, 50.4, 60000, 90000, 25.3],
+  ["Marketing", "Business", 4.4, 49.3, 60000, 100000, 19.7],
+  ["Business Management", "Business", 3.8, 52.6, 56000, 82000, 25.3],
+  ["Miscellaneous Education", "Education", 1.1, 24.5, 48000, 60000, 59.9],
+  ["Special Education", "Education", 0.7, 16.0, 46000, 56000, 61.1],
+  ["Secondary Education", "Education", 2.1, 21.7, 45300, 62000, 52.7],
+  ["General Education", "Education", 2.6, 28.1, 45000, 56000, 51.7],
+  ["Early Childhood Education", "Education", 6.6, 22.3, 45000, 52000, 43.8],
+  ["Elementary Education", "Education", 1.2, 16.2, 45000, 55000, 50.6],
+  ["Construction Services", "Applied & public service", 2.2, 17.9, 75000, 120000, 12.2],
+  ["Architecture", "Applied & public service", 6.8, 25.7, 60000, 91000, 40.8],
+  ["Agriculture", "Applied & public service", 1.4, 57.1, 56000, 80000, 22.5],
+  ["Miscellaneous Technologies", "Applied & public service", 3.6, 49.0, 54000, 96000, 19.5],
+  ["Criminal Justice", "Applied & public service", 3.6, 65.8, 50000, 80000, 24.6],
+  ["Commercial Art & Graphic Design", "Applied & public service", 5.7, 37.1, 50000, 80000, 13.0],
+  ["Family and Consumer Sciences", "Applied & public service", 4.3, 45.6, 48000, 65000, 35.7],
+  ["Leisure and Hospitality", "Applied & public service", 2.7, 58.1, 45000, 75000, 36.1],
+  ["Social Services", "Applied & public service", 1.9, 30.1, 43000, 60000, 53.8]
+];
+const MAJORS_ALL = {un:4.2, under:39.4, early:58000, mid:87000, grad:39.3};
+const GROUPS = {
+  stem:   {label:"STEM",            slot:2, path:"college-stem",         fields:["Engineering","Computing & math","Natural sciences"]},
+  la:     {label:"Liberal arts",    slot:3, path:"college-liberal-arts", fields:["Humanities & arts","Social sciences","Communications"]},
+  career: {label:"Career-specific", slot:1, path:null,                   fields:["Health","Business","Education","Applied & public service"]}
+};
+const FIELD_GROUP = Object.fromEntries(Object.entries(GROUPS).flatMap(([g,G])=>G.fields.map(f=>[f,g])));
+const MJ = MAJORS.map(r=>({name:r[0], field:r[1], group:FIELD_GROUP[r[1]], un:r[2], under:r[3], early:r[4], mid:r[5], grad:r[6]}));
+const median = a => { const s=[...a].sort((x,y)=>x-y), n=s.length; return n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2; };
+const statsFor = list => ({n:list.length, early:median(list.map(m=>m.early)), mid:median(list.map(m=>m.mid)), under:median(list.map(m=>m.under)), un:median(list.map(m=>m.un)), grad:median(list.map(m=>m.grad))});
+const pct = v => (Math.round(v*10)/10).toFixed(1)+"%";
+const usd = v => "$"+Math.round(v).toLocaleString("en-US");
+const usdk = v => "$"+(Math.round(v/100)/10).toString().replace(/\.0$/,"")+"k";
+
 const PATHS = [
   {
-    id:"college", name:"Four-year college", short:"College",
-    tagline:"A bachelor's degree, then work or graduate school.",
-    facts:{start:"4–6 yrs", cost:"$11,610/yr tuition (national public, in-state)", pay:"$82k median, bachelor's"},
+    id:"college-stem", name:"College: STEM degree", short:"STEM degree", byField:"stem",
+    tagline:"A bachelor's in engineering, computing, math, or the natural sciences.",
+    facts:{start:"4–6 yrs", cost:"$11,610/yr tuition (national public, in-state)", pay:"$68.5k early, $102k mid-career (middle STEM major)"},
     looks:[
-      {when:"Year 1", text:"Full-time student. Little or no income. Choosing a major matters more than choosing a school name."},
-      {when:"Year 5", text:"Graduated (if on track) and in an early-career job, or in grad school. Debt repayment has started for the ~half who borrowed."},
-      {when:"Year 10", text:"Earnings spread widely by major. Nursing and engineering look nothing like majors with high underemployment."}
+      {when:"Year 1", text:"Calculus, chemistry, physics or programming from the first semester. These early courses are where many students switch out."},
+      {when:"Year 5", text:"Engineering and computing grads are usually in jobs that use the degree. Many science grads (biology, chemistry) are in lab or health jobs, or in graduate school."},
+      {when:"Year 10", text:"Mid-career pay for bachelor's-only workers runs from $75,000 (earth sciences) to $135,000 (chemical engineering)."}
     ],
-    fits:["Enjoys academic work and sustained reading/writing","Aims at a field that legally or practically requires a degree (teaching, nursing, engineering, law, medicine)","Can name a major or two worth testing early"],
+    fits:["Enjoys math and science and sticks with hard problems","Likes building, coding, or figuring out how things work","Is ready for two demanding years of math and science courses at the start"],
     grades:{
-      elem:["Read daily; reading level is the strongest early predictor of later course access","Build math fluency; it gates the advanced-math track in middle school"],
-      middle:["Ask the school how students reach accelerated math by 8th grade","Try clubs that test interests (robotics, debate, science fair)","Start a simple list: subjects they love, subjects they avoid"],
-      high:["Use Georgia Dual Enrollment (grades 10–12) to earn free college credit","Protect the HOPE GPA; know the eligibility rules early","Compare majors by outcome, not just schools by ranking","Visit at least one public and one private campus before senior year"]
+      elem:["Build math fluency and number sense; it decides who reaches advanced math later","Feed curiosity: building kits, coding games, nature, simple experiments"],
+      middle:["Ask how students reach the accelerated math track; starting high school math in 8th grade keeps calculus open senior year","Try robotics, coding club, science fair, or math competitions"],
+      high:["Take the hardest math sequence they can handle, ideally through precalculus or calculus","Take chemistry and physics; add AP Computer Science or Dual Enrollment math and science","Compare specific programs by field of study on College Scorecard, not just school rankings","Test the interest with a camp, an internship, or a project they finish"]
     },
     numbers:[
-      {label:"Median weekly earnings, bachelor's degree (25+)", value:"$1,578", note:"≈ $82k/yr. High school diploma: $966 (≈ $50k)", conf:"strong", src:"bls_edpays"},
-      {label:"Six-year completion rate, all starters", value:"61.1%", note:"Part-time starters: 34.1%", conf:"strong", src:"nsc_completion"},
-      {label:"Recent grads underemployed", value:"42%", note:"Varies hugely by major", conf:"strong", src:"nyfed"},
-      {label:"Average debt among borrowers", value:"$29,560", note:"Class of 2024; ~47% borrowed", conf:"limited", src:"debt"},
-      {label:"Published tuition & fees, public 4-year in-state", value:"$11,610", note:"National. Georgia + HOPE/Zell figures to add", conf:"limited", src:"cb_tuition"}
+      {label:"Early-career pay, middle STEM major (ages 22–27)", value:"$68,500", note:"Range: $45,000 (biology) to $90,000 (computer engineering)", conf:"strong", src:"nyfed_majors"},
+      {label:"Mid-career pay, middle STEM major (35–45, bachelor's only)", value:"$102,000", note:"Range: $75,000 (earth sciences) to $135,000 (chemical engineering)", conf:"strong", src:"nyfed_majors"},
+      {label:"Underemployed, middle STEM major", value:"27.8%", note:"Engineering 20.6%, natural sciences 42.8% (middle major in each); all recent grads 39.4%", conf:"strong", src:"nyfed_majors"},
+      {label:"Unemployment, computer engineering / computer science", value:"7.8% / 7.0%", note:"Among the five highest of 73 majors; all recent grads 4.2%. Underemployment stays low (15.8% / 19.1%).", conf:"strong", src:"nyfed_majors"},
+      {label:"Also hold a graduate degree, natural science majors", value:"About 60%", note:"Biology 64%, chemistry 67.5%, biochemistry 71.9%", conf:"strong", src:"nyfed_majors"},
+      {label:"Students who start a STEM major and leave it", value:"48%", note:"2003–09 national study: about half switched majors, half left college. Other majors lost students at similar rates.", conf:"limited", src:"nces_stem"},
+      {label:"Average debt among borrowers", value:"$29,560", note:"Class of 2024, all majors; ~47% borrowed", conf:"limited", src:"debt"}
     ],
-    risks:["Not finishing: the cost without the credential is the worst outcome","Major choice drives underemployment more than the degree itself","Recent-grad unemployment has been running above the overall rate"],
-    resources:[["GAfutures (HOPE, Zell, Dual Enrollment)","https://www.gafutures.org"],["College Scorecard (outcomes by school and major)","https://collegescorecard.ed.gov"],["NY Fed outcomes by major","https://www.newyorkfed.org/research/college-labor-market"]]
+    risks:["About half of students who start a STEM major leave it, by switching majors or leaving college; the first two years of math and science are the filter","\"STEM\" hides a split: biology and chemistry majors start near liberal arts pay ($45k–$52k), and most go on to graduate school","Computing majors now have some of the highest recent-grad unemployment (7–8%), and entry-level programming is exposed to AI"],
+    resources:[["STEM vs. liberal arts, all 73 majors side by side","#college"],["NY Fed outcomes by major","https://www.newyorkfed.org/research/college-labor-market"],["College Scorecard (compare a school's programs by field)","https://collegescorecard.ed.gov"],["GAfutures (HOPE, Zell, Dual Enrollment)","https://www.gafutures.org"]]
+  },
+  {
+    id:"college-liberal-arts", name:"College: liberal arts degree", short:"Liberal arts degree", byField:"la",
+    tagline:"A bachelor's in the humanities, social sciences, or communications.",
+    facts:{start:"4–6 yrs", cost:"$11,610/yr tuition (national public, in-state)", pay:"$49k early, $80k mid-career (middle liberal arts major)"},
+    looks:[
+      {when:"Year 1", text:"Broad coursework in writing, history, languages, and social science. Changing majors is easy."},
+      {when:"Year 5", text:"About half of recent grads from the middle liberal arts major work in jobs that don't need a degree. Many are in or headed to graduate or law school."},
+      {when:"Year 10", text:"Mid-career pay for bachelor's-only workers runs from $65,000 (anthropology) to $115,000 (economics). Earnings of those who add a law or graduate degree aren't in these figures."}
+    ],
+    fits:["Strong reader and writer who likes arguing about ideas","Curious about people, history, and how society works","Aiming at law, policy, communications, or graduate school, or willing to build a practical skill alongside the major"],
+    grades:{
+      elem:["Read widely every day and talk about what they read","Write often: journals, letters, stories"],
+      middle:["Debate, model UN, the school paper, or a world language","Push reading beyond grade level; ask about advanced ELA"],
+      high:["AP or Dual Enrollment English, history, and a world language","Build a portfolio of real work: writing, a project, a publication","Pair the major with a quantitative skill (statistics, data, economics); in this data the liberal arts majors with the best outcomes are the most quantitative","Plan internships early; with a general major, experience is what shows employers the fit"]
+    },
+    numbers:[
+      {label:"Early-career pay, middle liberal arts major (ages 22–27)", value:"$49,000", note:"Range: $41,600 (theology) to $72,000 (economics)", conf:"strong", src:"nyfed_majors"},
+      {label:"Mid-career pay, middle liberal arts major (35–45, bachelor's only)", value:"$80,000", note:"Range: $65,000 (anthropology) to $115,000 (economics)", conf:"strong", src:"nyfed_majors"},
+      {label:"Underemployed, middle liberal arts major", value:"48.5%", note:"Range: 33.1% (economics) to 63.9% (performing arts); all recent grads 39.4%", conf:"strong", src:"nyfed_majors"},
+      {label:"Unemployment, middle liberal arts major", value:"4.5%", note:"About the same as STEM (4.3%); highest: anthropology, 7.9%", conf:"strong", src:"nyfed_majors"},
+      {label:"Also hold a graduate degree, middle liberal arts major", value:"46.2%", note:"Philosophy 56.9%, psychology 51.9%, history 51.4%", conf:"strong", src:"nyfed_majors"},
+      {label:"Average debt among borrowers", value:"$29,560", note:"Class of 2024, all majors; ~47% borrowed", conf:"limited", src:"debt"}
+    ],
+    risks:["About half of recent grads from the middle liberal arts major work in jobs that don't need a degree","Starting pay is lower, and higher-paying work often takes graduate or law school, which adds cost and years","Outcomes vary widely: economics grads out-earn the middle STEM major, while arts and anthropology majors face the toughest markets"],
+    resources:[["STEM vs. liberal arts, all 73 majors side by side","#college"],["NY Fed outcomes by major","https://www.newyorkfed.org/research/college-labor-market"],["College Scorecard (compare a school's programs by field)","https://collegescorecard.ed.gov"],["GAfutures (HOPE, Zell, Dual Enrollment)","https://www.gafutures.org"]]
   },
   {
     id:"technical", name:"Technical college & trades", short:"Technical",
@@ -371,7 +526,7 @@ const PATHS = [
 const CONF = {strong:"Strong data", limited:"Limited data", self:"Self-reported"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = c => `<span class="pill ${c}">${CONF[c]}</span>`;
-const srcLink = id => `<a href="#sources" title="${esc(SOURCES[id].title)}">${esc(SOURCES[id].title.split(",")[0])}, ${esc(SOURCES[id].year)}</a>`;
+const srcLink = id => `<a href="#sources" title="${esc(SOURCES[id].title)}">${esc(SOURCES[id].short || SOURCES[id].title.split(",")[0])}, ${esc(SOURCES[id].year)}</a>`;
 
 function legend(){
   return `<div class="legend"><span class="muted">Data quality:</span>${pill("strong")}<span class="muted small">official, large sample</span>${pill("limited")}<span class="muted small">partial, national-only, or secondary</span>${pill("self")}<span class="muted small">reported by the program itself</span></div>`;
@@ -417,7 +572,7 @@ function home(){
   </section>
 
   <section class="stack" style="gap:14px">
-    <div class="panel-head"><h2>Explore the paths</h2><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="#compare" class="back">See all six side by side →</a><a href="#calculator" class="back">Try the what-if calculator →</a><a href="#news" class="back">See what's changing →</a></span></div>
+    <div class="panel-head"><h2>Explore the paths</h2><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="#compare" class="back">Compare all paths →</a><a href="#college" class="back">STEM vs. liberal arts →</a><a href="#calculator" class="back">Try the what-if calculator →</a><a href="#news" class="back">See what's changing →</a></span></div>
     <div class="cards">
       ${PATHS.map(p=>`<a class="card" href="#${p.id}"><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p>
         <div class="facts"><span>Starts earning: <b>${esc(p.facts.start)}</b></span><span>Cost: <b>${esc(p.facts.cost)}</b></span><span>Pay: <b>${esc(p.facts.pay)}</b></span></div>
@@ -468,12 +623,15 @@ function pathPage(p){
       <div class="numrows">${p.numbers.map(n=>`<div class="numrow"><div><div style="font-weight:600">${esc(n.label)}</div><div class="n">${esc(n.note)}</div></div><div class="v">${esc(n.value)}</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${pill(n.conf)}<span class="small">${srcLink(n.src)}</span></div></div>`).join("")}</div>
     </section>
 
+    ${p.byField?`<section class="stack" style="gap:12px"><div class="panel-head"><h2>Inside ${p.byField==="stem"?"STEM":"the liberal arts"}, the fields differ a lot</h2><a class="back" href="#college">STEM vs. liberal arts, side by side →</a></div>
+      ${fieldTable(p.byField)}<p class="small">${pill("strong")} ${srcLink("nyfed_majors")} <span class="muted">· Middle major in each field. Pay is for full-time workers with only a bachelor's degree.</span></p></section>`:""}
+
     ${p.outlook&&p.outlook.text?`<section class="outlook"><div class="eyebrow" style="color:var(--b)">What could change this path · as of ${esc(p.outlook.asOf)}</div><p>${esc(p.outlook.text)}</p><p class="muted small" style="margin-top:8px">A judgment call, not data. See <a href="#news">What's changing</a> for the sources behind it.</p></section>`:""}
 
     ${p.examples?`<section class="stack" style="gap:14px"><h2>Company examples</h2><div class="two">${p.examples.map(e=>`<div class="panel"><h3>${esc(e.name)}</h3><p style="margin-top:6px">${esc(e.text)}</p><p class="small" style="margin-top:8px">${pill("self")} ${srcLink(e.src)}</p></div>`).join("")}</div>
       <div class="callout ok">Coming next: short profiles of real people from Georgia who took this path. Where the data is thin, their stories carry the most weight.</div></section>`:""}
 
-    <section class="panel"><h2 style="margin-bottom:10px">Resources</h2><ul class="clean">${p.resources.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>
+    <section class="panel"><h2 style="margin-bottom:10px">Resources</h2><ul class="clean">${p.resources.map(([n,u])=>`<li><a href="${u}"${u.startsWith("#")?"":` target="_blank" rel="noopener"`}>${esc(n)}</a></li>`).join("")}</ul>
       <p class="muted small" style="margin-top:10px">Forsyth County–specific programs and contacts will go here in the next version.</p></section>
   </div>`;
 }
@@ -489,31 +647,208 @@ function sources(){
 }
 
 /* =========================================================
+   COLLEGE BY MAJOR — #college: STEM vs. liberal arts, side by side
+   ========================================================= */
+function fieldTable(gkey){
+  const rows = GROUPS[gkey].fields.map(f=>{
+    const s = statsFor(MJ.filter(m=>m.field===f));
+    return `<tr><td>${esc(f)} <span class="muted small">(${s.n})</span></td><td class="r num">${usdk(s.early)}</td><td class="r num">${usdk(s.mid)}</td><td class="r num">${pct(s.under)}</td><td class="r num">${pct(s.grad)}</td></tr>`;
+  }).join("");
+  return `<div class="tablewrap"><table class="mini"><thead><tr><th>Field <span class="muted">(majors)</span></th><th class="r">Early pay</th><th class="r">Mid-career</th><th class="r">Under&shy;employed</th><th class="r">Grad degree</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function sidePanel(gkey){
+  const G = GROUPS[gkey], s = statsFor(MJ.filter(m=>m.group===gkey));
+  return `<div class="side" style="--sc:var(--s${G.slot})">
+    <div class="sidehead"><span class="key dot" aria-hidden="true"></span><h2>${esc(G.label)}</h2><span class="muted small">${s.n} majors</span></div>
+    <div><div class="hl">${usdk(s.early)} <span class="arrow" aria-hidden="true">→</span> ${usdk(s.mid)}</div>
+      <p class="muted small">Middle major's pay at ages 22–27, then 35–45 (bachelor's only)</p></div>
+    <div class="facts"><span>Underemployed <b>${pct(s.under)}</b></span><span>Unemployed <b>${pct(s.un)}</b></span><span>Also earn a grad degree <b>${pct(s.grad)}</b></span></div>
+    ${fieldTable(gkey)}
+    ${G.path?`<a class="back" href="#${G.path}">The ${gkey==="stem"?"STEM":"liberal arts"} path, grade by grade →</a>`:""}
+  </div>`;
+}
+
+const LABELED = {"Computer Engineering":"r","Nursing":"r","Economics":"r","Biology":"l","Criminal Justice":"r","Elementary Education":"br"};
+let HUB_VIEW = null;
+function majorsScatter(){
+  const W=760,H=450,L=56,R=24,T=40,B=50, x0=38000,x1=106000,y0=10,y1=70;
+  const sx=v=>L+(v-x0)/(x1-x0)*(W-L-R), sy=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  let g = `<text class="axis" x="${L-40}" y="18" font-size="12">Underemployed: share of recent grads in jobs that don't need a degree</text>`;
+  for(let t=y0;t<=y1;t+=10) g += `<line x1="${L}" x2="${W-R}" y1="${sy(t)}" y2="${sy(t)}" stroke="${t===y0?"var(--axis)":"var(--line)"}"/><text class="axis" x="${L-8}" y="${sy(t)+4}" font-size="12" text-anchor="end">${t}%</text>`;
+  for(let t=40000;t<=x1;t+=10000) g += `<text class="axis" x="${sx(t)}" y="${H-B+18}" font-size="12" text-anchor="middle">$${t/1000}k</text>`;
+  g += `<text class="axis" x="${(L+W-R)/2}" y="${H-8}" font-size="12" text-anchor="middle">Early-career median pay, ages 22–27</text>`;
+  const pts = MJ.map(m=>({m, x:sx(m.early), y:sy(m.under)}));
+  pts.forEach(p=>{ g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--s${GROUPS[p.m.group].slot})" stroke="var(--surface)" stroke-width="2"/>`; });
+  Object.entries(LABELED).forEach(([name,side])=>{
+    const p = pts.find(q=>q.m.name===name); if(!p) return;
+    const lx = side==="l" ? p.x-9 : p.x+9, ly = side==="br" ? p.y+19 : p.y+4;
+    g += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12" font-weight="600" text-anchor="${side==="l"?"end":"start"}">${esc(name)}</text>`;
+  });
+  g += `<circle id="hub-hl" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;
+  HUB_VIEW = {W, pts, seq:[...pts].sort((a,b)=>a.x-b.x||b.y-a.y)};
+  return `<div class="chartscroll"><div class="chartbox"><svg id="hub-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Scatter plot of 73 college majors: early-career pay against underemployment, colored STEM, liberal arts, or career-specific. Arrow keys step through the majors; the table below lists every value.">${g}</svg><div class="tip" id="hub-tip" aria-live="polite"></div></div></div>`;
+}
+
+const HUB = {filter:"all", sort:"early", dir:-1};
+function majorsTable(){
+  const cols = [["name","Major"],["field","Field"],["early","Early pay"],["mid","Mid-career"],["under","Underemployed"],["un","Unemployed"],["grad","Grad degree"]];
+  const list = MJ.filter(m=>HUB.filter==="all"||m.group===HUB.filter).sort((a,b)=>{
+    const va=a[HUB.sort], vb=b[HUB.sort];
+    return (typeof va==="string" ? va.localeCompare(vb) : va-vb) * HUB.dir;
+  });
+  const head = cols.map(([k,l])=>{
+    const on = HUB.sort===k, cls = (k==="name"||k==="field") ? "" : "r";
+    return `<th class="${cls}" aria-sort="${on?(HUB.dir>0?"ascending":"descending"):"none"}"><button class="sort" type="button" data-sort="${k}">${l}<span class="arr" aria-hidden="true">${on?(HUB.dir>0?"▲":"▼"):""}</span></button></th>`;
+  }).join("");
+  const body = list.map(m=>`<tr><td>${esc(m.name)}</td><td><span class="key dot" style="--sc:var(--s${GROUPS[m.group].slot})" aria-hidden="true"></span>${esc(m.field)}</td><td class="r num">${usd(m.early)}</td><td class="r num">${usd(m.mid)}</td><td class="r num">${pct(m.under)}</td><td class="r num">${pct(m.un)}</td><td class="r num">${pct(m.grad)}</td></tr>`).join("");
+  const A = MAJORS_ALL;
+  const foot = `<tr class="allrow"><td>All majors</td><td class="muted">All recent grads</td><td class="r num">${usd(A.early)}</td><td class="r num">${usd(A.mid)}</td><td class="r num">${pct(A.under)}</td><td class="r num">${pct(A.un)}</td><td class="r num">${pct(A.grad)}</td></tr>`;
+  return `<table class="majors"><caption class="sr">College majors: pay, underemployment, unemployment, and graduate-degree share. ${list.length} shown.</caption><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table>`;
+}
+
+function collegeHub(){
+  const chips = [["all","All 73"],["stem","STEM"],["la","Liberal arts"],["career","Career-specific"]]
+    .map(([k,l])=>`<button class="chip" type="button" data-mf="${k}" aria-pressed="${HUB.filter===k}">${l}</button>`).join("");
+  return `<div class="stack">
+    <section><a class="back" href="#home">← All paths</a>
+      <div class="eyebrow" style="margin-top:12px">College, by major</div><h1>STEM vs. liberal arts, side by side</h1>
+      <p class="lede">Pay and job prospects after college vary widely by major. These numbers come from the New York Fed's table of 73 majors. Each side shows its middle major, then the fields inside it.</p></section>
+
+    <div class="sides">${sidePanel("stem")}${sidePanel("la")}</div>
+
+    <div class="callout ok"><b>What the labels hide.</b> Engineering and computing majors lead on pay and are the least likely of these fields to be underemployed. Natural science majors like biology and chemistry start near liberal arts pay, and most go on to graduate school. On the other side, economics out-earns the middle STEM major. Unemployment is about the same on both sides; the real differences are pay and underemployment.</div>
+
+    <section class="panel chart">
+      <div class="panel-head"><div><h2>Every major: starting pay vs. underemployment</h2><p class="muted small" style="margin-top:4px">Lower right is the best spot: higher pay and more grads in jobs that need their degree. Hover a dot, or focus the chart and use the arrow keys.</p></div>
+        <div class="legend">${["stem","la","career"].map(g=>`<span><span class="key dot" style="--sc:var(--s${GROUPS[g].slot})" aria-hidden="true"></span>${GROUPS[g].label}</span>`).join("")}</div></div>
+      ${majorsScatter()}
+      <p class="small" style="margin-top:10px">${pill("strong")} ${srcLink("nyfed_majors")} <span class="muted">· Grouping majors into STEM, liberal arts, and career-specific is ours.</span></p>
+    </section>
+
+    <section class="stack" style="gap:12px">
+      <h2>Career-specific degrees</h2>
+      <p style="max-width:72ch">Nursing, teaching, accounting, and other career-specific majors don't fit the STEM vs. liberal arts split. Many lead straight to a particular job: nursing has the lowest underemployment of any major (12.8%), and special education (16.0%) and elementary education (16.2%) are among the lowest. Criminal justice has the highest (65.8%). Pay ranges from about $45,000 early-career in education to $70,000 in nursing.</p>
+      ${fieldTable("career")}
+    </section>
+
+    <section class="stack" style="gap:12px">
+      <div class="panel-head"><h2>All 73 majors</h2><span class="small">${pill("strong")} ${srcLink("nyfed_majors")}</span></div>
+      <div class="chips" role="group" aria-label="Show majors">${chips}</div>
+      <div class="tablewrap" id="majors-table">${majorsTable()}</div>
+      <p class="muted small">Pay is the median for full-time workers with only a bachelor's degree, so graduate and law degree holders aren't counted. Rates are for grads ages 22–27; graduate-degree share is for bachelor's holders ages 25–65. National data, 2024. Select a column heading to sort.</p>
+    </section>
+  </div>`;
+}
+
+function showTip(tip, svg, W, x, y, build){
+  tip.replaceChildren(); build(tip);
+  const box = svg.getBoundingClientRect(), scale = box.width / W;
+  const tw = tip.offsetWidth || 220, th = tip.offsetHeight || 120;
+  let left = x*scale + 16; if(left + tw > box.width) left = x*scale - 16 - tw;
+  let top = y*scale - th/2; top = Math.max(0, Math.min(top, box.height - th));
+  tip.style.left = Math.max(0,left)+"px"; tip.style.top = top+"px"; tip.classList.add("on");
+}
+function tipRow(label, value, keySlot){
+  const row = document.createElement("div"); row.className = "tr";
+  const left = document.createElement("span");
+  if(keySlot){ const k=document.createElement("span"); k.className="key"; k.style.setProperty("--sc",`var(--s${keySlot})`); left.appendChild(k); }
+  const n = document.createElement("span"); n.className = "n"; n.textContent = label; left.appendChild(n);
+  const b = document.createElement("b"); b.textContent = value;
+  row.append(left, b); return row;
+}
+function svgPoint(svg, e){ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+function bindHub(){
+  const svg = document.getElementById("hub-svg"), tip = document.getElementById("hub-tip"), hl = document.getElementById("hub-hl");
+  const V = HUB_VIEW; let cur = -1;
+  const show = p => {
+    hl.setAttribute("cx", p.x); hl.setAttribute("cy", p.y); hl.setAttribute("visibility","visible");
+    showTip(tip, svg, V.W, p.x, p.y, t=>{
+      const h = document.createElement("div"); h.className="tt"; h.textContent = p.m.name; t.appendChild(h);
+      const f = document.createElement("div"); f.className="sub";
+      const k = document.createElement("span"); k.className="key dot"; k.style.setProperty("--sc",`var(--s${GROUPS[p.m.group].slot})`);
+      f.append(k, document.createTextNode(`${p.m.field} · ${GROUPS[p.m.group].label}`)); t.appendChild(f);
+      t.appendChild(tipRow("Early-career pay", usd(p.m.early)));
+      t.appendChild(tipRow("Mid-career pay", usd(p.m.mid)));
+      t.appendChild(tipRow("Underemployed", pct(p.m.under)));
+      t.appendChild(tipRow("Unemployed", pct(p.m.un)));
+      t.appendChild(tipRow("Also hold a grad degree", pct(p.m.grad)));
+    });
+  };
+  const hide = () => { hl.setAttribute("visibility","hidden"); tip.classList.remove("on"); };
+  if(svg){
+    svg.addEventListener("pointermove", e=>{
+      const q = svgPoint(svg, e), thresh = 24 * V.W / svg.getBoundingClientRect().width;
+      let best=null, bd=Infinity; V.pts.forEach(p=>{ const d=Math.hypot(p.x-q.x, p.y-q.y); if(d<bd){ bd=d; best=p; } });
+      if(best && bd <= thresh){ cur = V.seq.indexOf(best); show(best); } else hide();
+    });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("focus", ()=>{ if(cur<0) cur=0; show(V.seq[cur]); });
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e=>{
+      if(e.key==="ArrowRight"||e.key==="ArrowDown") cur=Math.min(V.seq.length-1,cur+1);
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp") cur=Math.max(0,cur-1);
+      else if(e.key==="Home") cur=0; else if(e.key==="End") cur=V.seq.length-1;
+      else if(e.key==="Escape"){ hide(); return; } else return;
+      e.preventDefault(); show(V.seq[cur]);
+    });
+  }
+  document.getElementById("view").onclick = e=>{
+    const chip = e.target.closest("[data-mf]"), sort = e.target.closest("[data-sort]");
+    if(chip){ HUB.filter = chip.dataset.mf; document.querySelectorAll("[data-mf]").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.mf===HUB.filter))); }
+    else if(sort){ const k=sort.dataset.sort; if(HUB.sort===k) HUB.dir*=-1; else { HUB.sort=k; HUB.dir=(k==="name"||k==="field")?1:-1; } }
+    else return;
+    document.getElementById("majors-table").innerHTML = majorsTable();
+    if(sort) document.querySelector(`[data-sort="${sort.dataset.sort}"]`)?.focus();
+  };
+}
+
+/* =========================================================
    CALCULATOR — theoretical projections, today's dollars
    ========================================================= */
+function degreePreset(label, short, early, mid, extra){
+  return {label, short,
+    phases:[[16,4000],[18,6000],[22,early],[29,Math.round((early+mid)/200)*100],[36,mid]], raise:0.5,
+    saveStart:22, savePct:10, debt:29560, rate:6.5, term:10, school:[18,22],
+    note:(extra?extra+" ":"")+`NY Fed medians: ${usd(early)} at ages 22–27 and ${usd(mid)} at 35–45 (full-time, bachelor's only), with a step in between. Debt = average for borrowers ($29,560).`};
+}
 const PRESETS = {
-  work:{label:"Restaurant work path → manager (e.g., Chick-fil-A)",
+  work:{label:"Restaurant work path → manager (e.g., Chick-fil-A)", short:"Restaurant work path",
     phases:[[16,12000],[18,34000],[22,44080],[30,59440]], raise:0.5,
     saveStart:16, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
-    note:"Part-time in high school, full-time at 18, supervisor by 22 (BLS food-service supervisor median $44,080), manager by 30 (BLS food service manager median ~$59,440). Timing is an assumption."},
-  college:{label:"Four-year college → degree job",
-    phases:[[16,4000],[18,6000],[22,60000],[30,82000]], raise:1,
-    saveStart:22, savePct:10, debt:29560, rate:6.5, term:10, school:[18,22],
-    note:"Summer/part-time work in school, $60k starting salary (assumption), rising to the BLS bachelor's median (~$82k) by 30. Debt = average for borrowers ($29,560)."},
-  trades:{label:"Apprenticeship → licensed trade",
+    note:"Part-time in high school, full-time at 18, supervisor by 22 (BLS food-service supervisor median $44,080), manager by 30 (BLS food service manager median ~$59,440). Reaching manager by 30 is an assumption; not everyone does."},
+  trades:{label:"Apprenticeship → licensed trade", short:"Apprenticeship → trade",
     phases:[[16,6000],[18,38000],[22,63190],[30,70000]], raise:0.5,
     saveStart:18, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
     note:"Paid apprentice from 18, journey-level by 22 (BLS electrician median $63,190), modest growth after. No tuition debt assumed."},
-  military:{label:"Military enlistment → civilian career",
+  military:{label:"Military enlistment → civilian career", short:"Military → civilian",
     phases:[[16,4000],[18,33000],[22,60000],[30,68000]], raise:0.5,
     saveStart:18, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
-    note:"E-1 basic pay plus food allowance at 18, ~E-4 total compensation by 22, then a civilian job using the training. Assumption-heavy."}
+    note:"E-1 basic pay plus food allowance at 18, ~E-4 total compensation by 22, then a civilian job using the training. Assumption-heavy."},
+  stem:     degreePreset("College → STEM degree (middle of 22 STEM majors)","STEM degree",68500,102000,"The middle STEM major; engineering runs higher and biology lower."),
+  mecheng:  degreePreset("College → mechanical engineering","Mechanical engineering",80000,120000,""),
+  compsci:  degreePreset("College → computer science","Computer science",87000,120000,"Recent-grad unemployment is 7.0%, which this doesn't model."),
+  biology:  degreePreset("College → biology (bachelor's only)","Biology",45000,83000,"64% of biology majors go on to a graduate degree, which this doesn't model."),
+  libarts:  degreePreset("College → liberal arts degree (middle of 23 majors)","Liberal arts degree",49000,80000,"The middle liberal arts major; economics runs higher and the arts lower."),
+  psych:    degreePreset("College → psychology","Psychology",45000,72000,""),
+  history:  degreePreset("College → history","History",47500,80000,""),
+  econ:     degreePreset("College → economics","Economics",72000,115000,""),
+  nursing:  degreePreset("College → nursing","Nursing",70000,87000,""),
+  elemed:   degreePreset("College → elementary education","Elementary education",45000,55000,""),
+  business: degreePreset("College → general business","General business",60000,90000,""),
+  college:  degreePreset("College → average across all majors","All majors",58000,87000,"")
 };
-const CALC = {
-  r:5, end:65, loanFromSavings:false,
-  A: JSON.parse(JSON.stringify({key:"work", ...PRESETS.work})),
-  B: JSON.parse(JSON.stringify({key:"college", ...PRESETS.college}))
-};
+const PRESET_GROUPS = [
+  ["Without a four-year degree",["work","trades","military"]],
+  ["College: STEM",["stem","mecheng","compsci","biology"]],
+  ["College: liberal arts",["libarts","psych","history","econ"]],
+  ["College: career-specific",["nursing","elemed","business"]],
+  ["College: all majors",["college"]]
+];
+const PROFILE_IDS = ["A","B","C"];
+const newProfile = key => JSON.parse(JSON.stringify({key, ...PRESETS[key]}));
+const CALC = {r:5, end:65, loanFromSavings:false, P:{A:newProfile("work"), B:newProfile("stem"), C:newProfile("libarts")}};
 
 function simulate(p, r, endAge, loanFromSavings){
   const out=[]; let port=0, loan=0, cumInc=0, early=0;
@@ -522,7 +857,6 @@ function simulate(p, r, endAge, loanFromSavings){
   let payment=0;
   const phases=[...p.phases].sort((a,b)=>a[0]-b[0]);
   for(let age=16; age<=endAge; age++){
-    // income
     let ph=phases[0]; for(const x of phases){ if(age>=x[0]) ph=x; }
     const income = age<ph[0] ? 0 : ph[1]*Math.pow(1+p.raise/100, age-ph[0]);
     // loans: borrow evenly during school, interest accrues, then amortize
@@ -531,7 +865,6 @@ function simulate(p, r, endAge, loanFromSavings){
     let pay=0;
     if(p.debt>0 && age===s1){ payment = lr===0 ? loan/p.term : loan*lr/(1-Math.pow(1+lr,-p.term)); }
     if(p.debt>0 && age>=s1 && loan>0.5){ pay=Math.min(payment, loan); loan-=pay; }
-    // savings
     let contrib = age>=p.saveStart ? income*p.savePct/100 : 0;
     if(loanFromSavings) contrib=Math.max(0, contrib-pay);
     port = port*(1+rr) + contrib;
@@ -542,17 +875,17 @@ function simulate(p, r, endAge, loanFromSavings){
   return {rows:out, early};
 }
 
-const money = v => { const a=Math.abs(v), s=v<0?"−":""; return a>=1e6? s+"$"+(a/1e6).toFixed(2)+"M" : a>=1e4? s+"$"+Math.round(a/1e3)+"k" : s+"$"+Math.round(a).toLocaleString(); };
+const money = v => { const a=Math.abs(v), s=v<0?"−":""; return a>=1e6? s+"$"+(a/1e6).toFixed(2)+"M" : a>=1e4? s+"$"+Math.round(a/1e3)+"k" : s+"$"+Math.round(a).toLocaleString("en-US"); };
 
-function profForm(id){
-  const p=CALC[id];
-  const opts=Object.entries(PRESETS).map(([k,v])=>`<option value="${k}" ${p.key===k?"selected":""}>${esc(v.label)}</option>`).join("");
-  return `<div class="prof ${id==="B"?"b":""}">
-    <h3><span class="dot" aria-hidden="true"></span>Profile ${id}</h3>
+function profForm(id, i){
+  const p=CALC.P[id];
+  const opts=PRESET_GROUPS.map(([g,keys])=>`<optgroup label="${esc(g)}">${keys.map(k=>`<option value="${k}" ${p.key===k?"selected":""}>${esc(PRESETS[k].label)}</option>`).join("")}</optgroup>`).join("");
+  return `<div class="prof" style="--sc:var(--s${i+1})">
+    <h3><span class="key dot" aria-hidden="true"></span>Profile ${id}</h3>
     <label class="f" for="${id}-preset">Start from a path<select id="${id}-preset" data-p="${id}" data-k="preset">${opts}</select></label>
     <p class="muted small">${esc(PRESETS[p.key].note)}</p>
     <fieldset><legend>Income by age (today's dollars)</legend>
-      ${p.phases.map((ph,i)=>`<div class="phase"><label class="f" for="${id}-pa${i}"><span class="h">From age</span><input type="number" id="${id}-pa${i}" min="14" max="64" value="${ph[0]}" data-p="${id}" data-k="pa" data-i="${i}"></label><label class="f" for="${id}-ps${i}"><span class="h">Yearly income</span><input type="number" id="${id}-ps${i}" min="0" step="1000" value="${ph[1]}" data-p="${id}" data-k="ps" data-i="${i}"></label></div>`).join("")}
+      ${p.phases.map((ph,j)=>`<div class="phase"><label class="f" for="${id}-pa${j}"><span class="h">From age</span><input type="number" id="${id}-pa${j}" min="14" max="64" value="${ph[0]}" data-p="${id}" data-k="pa" data-i="${j}"></label><label class="f" for="${id}-ps${j}"><span class="h">Yearly income</span><input type="number" id="${id}-ps${j}" min="0" step="1000" value="${ph[1]}" data-p="${id}" data-k="ps" data-i="${j}"></label></div>`).join("")}
       <div class="fgrid" style="margin-top:10px"><label class="f" for="${id}-raise">Raise per year after each step (%)<input type="number" id="${id}-raise" step="0.25" value="${p.raise}" data-p="${id}" data-k="raise"></label></div>
     </fieldset>
     <fieldset><legend>Saving &amp; investing</legend><div class="fgrid">
@@ -571,62 +904,109 @@ function profForm(id){
 function calculator(){
   return `<div class="stack">
     <section><a class="back" href="#home">← Overview</a><h1 style="margin-top:10px">What-if calculator</h1>
-      <p class="lede">Build two paths and see how income, investing, and debt add up over a working life. It's a thinking tool, not a forecast: every input is an assumption you can change.</p></section>
+      <p class="lede">Compare up to three paths and see how income, investing, and debt add up over a working life. It starts with a restaurant work path, the middle STEM degree, and the middle liberal arts degree; pick any path or major for each profile. It's a thinking tool, not a forecast: every input is an assumption you can change.</p></section>
     <section class="panel"><div class="globals">
       <label class="f" for="g-r">Investment return per year (%)<span class="h">After inflation. Stock market long-run is often cited ~5–7%.</span><input type="number" id="g-r" step="0.5" min="0" max="12" value="${CALC.r}" data-g="r"></label>
       <label class="f" for="g-end">Project through age<input type="number" id="g-end" min="30" max="75" value="${CALC.end}" data-g="end"></label>
       <label class="chk" for="g-loan"><input type="checkbox" id="g-loan" data-g="loan" ${CALC.loanFromSavings?"checked":""}> Loan payments come out of the money they'd otherwise invest</label>
     </div></section>
-    <div class="calc-profiles">${profForm("A")}${profForm("B")}</div>
+    <div class="calc-profiles">${PROFILE_IDS.map((id,i)=>profForm(id,i)).join("")}</div>
     <div id="calc-out"></div>
-    <div class="callout"><b>What this leaves out.</b> Taxes, emergencies, job loss, and market crashes; employer benefits like Publix stock or 401(k) matches; scholarships and HOPE; and the fact that a higher earner can choose to save more. Returns are smooth averages; real markets aren't. All figures are in today's dollars.</div>
+    <div class="callout"><b>What this leaves out.</b> Taxes, emergencies, job loss, and market crashes; graduate school; employer benefits like Publix stock or 401(k) matches; scholarships and HOPE; and the fact that a higher earner can choose to save more. Returns are smooth averages; real markets aren't. All figures are in today's dollars.</div>
   </div>`;
 }
 
-function calcChart(a,b){
-  const W=760,H=320,L=64,R=20,T=16,Bm=34;
-  const all=[...a.rows,...b.rows].map(x=>x.net);
+let CALC_VIEW = null;
+function calcChart(sims){
+  const W=760,H=350,L=64,R=96,T=16,B=44;
+  const all=sims.flatMap(s=>s.rows.map(x=>x.net));
   let max=Math.max(...all,1), min=Math.min(...all,0);
-  const step=niceStep((max-min)/5); max=Math.ceil(max/step)*step; min=Math.floor(min/step)*step;
-  const a0=16,a1=CALC.end;
-  const sx=v=>L+(v-a0)/(a1-a0)*(W-L-R), sy=v=>T+(max-v)/(max-min)*(H-T-Bm);
+  const step=niceStep((max-min)/5); max=Math.ceil(max/step)*step;
+  // A shallow dip below zero (student loans) gets a small band, not a whole empty tick step.
+  min = min<0 && -min<step/2 ? min*1.25 : Math.floor(min/step)*step;
+  const a0=16, a1=CALC.end;
+  const sx=v=>L+(v-a0)/(a1-a0)*(W-L-R), sy=v=>T+(max-v)/(max-min)*(H-T-B);
   let g="";
-  for(let v=min; v<=max+1; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" ${v===0?'stroke-width="2"':''}/><text class="axis" x="${L-8}" y="${sy(v)+4}" font-size="12" text-anchor="end">${money(v)}</text>`; }
-  for(let t=20;t<=a1;t+=5){ if(t<a0)continue; g+=`<text class="axis" x="${sx(t)}" y="${H-10}" font-size="12" text-anchor="middle">${t}</text>`; }
-  const line=(rows,c)=>{ const d=rows.map((x,i)=>`${i?"L":"M"}${sx(x.age).toFixed(1)},${sy(x.net).toFixed(1)}`).join(""); const e=rows[rows.length-1];
-    return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="${sx(e.age)}" cy="${sy(e.net)}" r="5" fill="${c}"/>`; };
-  g+=line(a.rows,"var(--a)")+line(b.rows,"var(--b)");
-  g+=`<text class="axis" x="${(L+W-R)/2}" y="${H}" font-size="12" text-anchor="middle" dy="-0">Age</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projected net worth by age for both profiles">${g}</svg>`;
+  for(let v=Math.ceil(min/step)*step; v<=max+step/2; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="${Math.abs(v)<1e-6?"var(--axis)":"var(--line)"}"/><text class="axis" x="${L-8}" y="${sy(v)+4}" font-size="12" text-anchor="end">${money(v)}</text>`; }
+  for(let t=20;t<=a1;t+=5){ g+=`<text class="axis" x="${sx(t)}" y="${H-B+18}" font-size="12" text-anchor="middle">${t}</text>`; }
+  g+=`<text class="axis" x="${(L+W-R)/2}" y="${H-6}" font-size="12" text-anchor="middle">Age</text>`;
+  sims.forEach(s=>{ const d=s.rows.map((x,i)=>`${i?"L":"M"}${sx(x.age).toFixed(1)},${sy(x.net).toFixed(1)}`).join("");
+    g+=`<path d="${d}" fill="none" stroke="var(--s${s.slot})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; });
+  const ends=sims.map(s=>{ const e=s.rows[s.rows.length-1]; return {s, x:sx(e.age), y:sy(e.net), v:e.net}; });
+  ends.forEach(e=>{ g+=`<circle cx="${e.x}" cy="${e.y}" r="4" fill="var(--s${e.s.slot})" stroke="var(--surface)" stroke-width="2"/>`; });
+  // Direct end labels only when they don't collide; otherwise the legend and the readout carry identity.
+  const byY=[...ends].sort((a,b)=>a.y-b.y);
+  if(byY.every((e,i)=>i===0||e.y-byY[i-1].y>=16)) byY.forEach(e=>{ g+=`<text x="${e.x+10}" y="${e.y+4}" font-size="13" font-weight="700">${e.s.id} · ${money(e.v)}</text>`; });
+  g+=`<line id="calc-cx" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  sims.forEach(s=>{ g+=`<circle class="calc-hd" data-id="${s.id}" r="5" fill="var(--s${s.slot})" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`; });
+  CALC_VIEW={sx,sy,a0,a1,sims,W};
+  return `<div class="chartscroll"><div class="chartbox"><svg id="calc-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Projected net worth by age for profiles ${sims.map(s=>s.id).join(", ")}. Arrow keys read the values at each age; the cards below list key ages.">${g}</svg><div class="tip" id="calc-tip" aria-live="polite"></div></div></div>`;
 }
 function niceStep(raw){ const p=Math.pow(10,Math.floor(Math.log10(raw||1))); const n=raw/p; return (n<=1?1:n<=2?2:n<=5?5:10)*p; }
 
+function bindCalcChart(){
+  const svg=document.getElementById("calc-svg"), tip=document.getElementById("calc-tip"); if(!svg||!CALC_VIEW) return;
+  const V=CALC_VIEW, cx=svg.querySelector("#calc-cx"), hds=[...svg.querySelectorAll(".calc-hd")];
+  let cur=null;
+  const show = age=>{
+    age=Math.max(V.a0,Math.min(V.a1,Math.round(age))); cur=age;
+    const x=V.sx(age); cx.setAttribute("x1",x); cx.setAttribute("x2",x); cx.setAttribute("visibility","visible");
+    let topY=Infinity;
+    hds.forEach(h=>{ const s=V.sims.find(q=>q.id===h.dataset.id), r=s.rows.find(q=>q.age===age), y=V.sy(r.net); topY=Math.min(topY,y);
+      h.setAttribute("cx",x); h.setAttribute("cy",y); h.setAttribute("visibility","visible"); });
+    showTip(tip, svg, V.W, x, Math.max(60, topY), t=>{
+      const hd=document.createElement("div"); hd.className="tt"; hd.textContent=`Age ${age}`; t.appendChild(hd);
+      V.sims.forEach(s=>{ const r=s.rows.find(q=>q.age===age); t.appendChild(tipRow(`${s.id} · ${s.short}`, money(r.net), s.slot)); });
+    });
+  };
+  const hide = ()=>{ cx.setAttribute("visibility","hidden"); hds.forEach(h=>h.setAttribute("visibility","hidden")); tip.classList.remove("on"); };
+  svg.addEventListener("pointermove", e=>{ const q=svgPoint(svg,e); show(V.a0+(q.x-V.sx(V.a0))/(V.sx(V.a1)-V.sx(V.a0))*(V.a1-V.a0)); });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("focus", ()=>show(cur ?? V.a1));
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", e=>{
+    let a=cur ?? V.a1;
+    if(e.key==="ArrowRight") a++; else if(e.key==="ArrowLeft") a--; else if(e.key==="Home") a=V.a0; else if(e.key==="End") a=V.a1;
+    else if(e.key==="Escape"){ hide(); return; } else return;
+    e.preventDefault(); show(a);
+  });
+}
+
 function renderCalc(){
   const el=document.getElementById("calc-out"); if(!el) return;
-  const a=simulate(CALC.A,CALC.r,CALC.end,CALC.loanFromSavings), b=simulate(CALC.B,CALC.r,CALC.end,CALC.loanFromSavings);
+  const sims=PROFILE_IDS.map((id,i)=>({id, slot:i+1, short:PRESETS[CALC.P[id].key].short, ...simulate(CALC.P[id],CALC.r,CALC.end,CALC.loanFromSavings)}));
   const at=(s,age)=>s.rows.find(x=>x.age===age)||s.rows[s.rows.length-1];
   const marks=[22,30,45,CALC.end].filter((v,i,arr)=>v<=CALC.end && arr.indexOf(v)===i);
-  // crossover: last age where the lead changes
-  let cross=null; for(let i=1;i<a.rows.length;i++){ const d0=a.rows[i-1].net-b.rows[i-1].net, d1=a.rows[i].net-b.rows[i].net; if((d0<0)!==(d1<0)) cross={age:a.rows[i].age, leader:d1>0?"A":"B"}; }
-  const endA=at(a,CALC.end), endB=at(b,CALC.end);
-  const leader = endA.net>=endB.net?"A":"B", gap=Math.abs(endA.net-endB.net);
-  const earlyP = a.early>=b.early ? ["A",a,endA] : ["B",b,endB];
-  const earlyShare = earlyP[2].port>0 ? Math.round(earlyP[1].early/earlyP[2].port*100) : 0;
-  const nm=id=>`<b class="k${id.toLowerCase()}">Profile ${id}</b>`;
-  let ins = `By age ${CALC.end}, ${nm(leader)} is ahead by about <b>${money(gap)}</b> in projected net worth.`;
-  if(cross) ins += ` The lead last changed hands at age <b>${cross.age}</b>, when ${nm(cross.leader)} pulled ahead.`;
-  if(earlyP[1].early>1000) ins += ` For ${nm(earlyP[0])}, money invested <b>before age 22</b> grows to about <b>${money(earlyP[1].early)}</b> by ${CALC.end}, roughly ${earlyShare}% of that portfolio. That is the early-start effect.`;
-  el.innerHTML = `<div class="stack" style="gap:14px">
-    <section class="panel chart"><div class="panel-head"><div><h2>Projected net worth</h2><p class="muted small" style="margin-top:4px">Investments minus student loan balance, today's dollars</p></div>
-      <div class="legend"><span><span class="kb" style="color:var(--a)">●</span> Profile A</span><span><span style="color:var(--b)">●</span> Profile B</span></div></div>
-      ${calcChart(a,b)}
+  const nm=s=>`<span class="key dot" style="--sc:var(--s${s.slot})" aria-hidden="true"></span><b>Profile ${s.id}</b> (${esc(s.short)})`;
+  const ranked=[...sims].sort((a,b)=>at(b,CALC.end).net-at(a,CALC.end).net);
+  let ins=`By age ${CALC.end}, ${nm(ranked[0])} leads at <b>${money(at(ranked[0],CALC.end).net)}</b>, then ${ranked.slice(1).map(s=>`${nm(s)} at <b>${money(at(s,CALC.end).net)}</b>`).join(" and ")}.`;
+  // The last time each pair swaps the lead is when the eventual leader passes for good.
+  const passes=[];
+  for(let i=0;i<sims.length;i++) for(let j=i+1;j<sims.length;j++){
+    // Track the sign of the gap, ignoring ties (two college profiles are identical until graduation),
+    // so moving ahead from a tie doesn't count as passing.
+    const a=sims[i], b=sims[j]; let last=null, prev=0;
+    for(let k=0;k<a.rows.length;k++){ const d=a.rows[k].net-b.rows[k].net, sg=Math.abs(d)<1?0:Math.sign(d);
+      if(sg!==0 && prev!==0 && sg!==prev) last={age:a.rows[k].age, w:sg>0?a:b, l:sg>0?b:a};
+      if(sg!==0) prev=sg; }
+    if(last) passes.push(last);
+  }
+  passes.sort((x,y)=>x.age-y.age);
+  if(passes.length) ins+=" "+passes.map(p=>`Profile ${p.w.id} passes Profile ${p.l.id} for good at age <b>${p.age}</b>.`).join(" ");
+  const ep=[...sims].sort((a,b)=>b.early-a.early)[0];
+  if(ep.early>1000){ const share=Math.round(ep.early/Math.max(1,at(ep,CALC.end).port)*100);
+    ins+=` For ${nm(ep)}, money invested <b>before age 22</b> grows to about <b>${money(ep.early)}</b> by ${CALC.end}, roughly ${share}% of that portfolio: the early-start effect.`; }
+  el.innerHTML=`<div class="stack" style="gap:14px">
+    <section class="panel chart"><div class="panel-head"><div><h2>Projected net worth</h2><p class="muted small" style="margin-top:4px">Investments minus student loan balance, today's dollars. Hover the chart, or focus it and use the arrow keys, to read any age.</p></div>
+      <div class="legend">${sims.map(s=>`<span><span class="key" style="--sc:var(--s${s.slot})" aria-hidden="true"></span>${s.id} · ${esc(s.short)}</span>`).join("")}</div></div>
+      ${calcChart(sims)}
       <p class="insight" style="margin-top:12px">${ins}</p></section>
-    <div class="results">${marks.map(m=>{const x=at(a,m),y=at(b,m);return `<div class="res"><div class="k">At age ${m}</div>
-      <div class="row"><span class="ka">A net worth</span><b>${money(x.net)}</b></div>
-      <div class="row"><span class="kb">B net worth</span><b>${money(y.net)}</b></div>
-      <div class="row small muted"><span>Earned so far A / B</span><span>${money(x.cumInc)} / ${money(y.cumInc)}</span></div>
-      ${(x.loan>1||y.loan>1)?`<div class="row small muted"><span>Loan left A / B</span><span>${money(x.loan)} / ${money(y.loan)}</span></div>`:""}</div>`;}).join("")}</div>
+    <div class="results">${marks.map(m=>`<div class="res"><div class="k">At age ${m}</div>
+      ${sims.map(s=>`<div class="row"><span title="${esc(s.short)}"><span class="key" style="--sc:var(--s${s.slot})" aria-hidden="true"></span>Profile ${s.id}</span><b>${money(at(s,m).net)}</b></div>`).join("")}
+      <div class="row small muted"><span>Earned so far</span><span>${sims.map(s=>`${s.id} ${money(at(s,m).cumInc)}`).join(" · ")}</span></div>
+      ${sims.some(s=>at(s,m).loan>1)?`<div class="row small muted"><span>Loan left</span><span>${sims.map(s=>`${s.id} ${money(at(s,m).loan)}`).join(" · ")}</span></div>`:""}</div>`).join("")}</div>
   </div>`;
+  bindCalcChart();
 }
 
 function bindCalc(){
@@ -635,8 +1015,8 @@ function bindCalc(){
     const t=e.target; const P=t.dataset.p, k=t.dataset.k, G=t.dataset.g;
     if(G){ if(G==="loan") CALC.loanFromSavings=t.checked; else { const n=parseFloat(t.value); if(!isNaN(n)) CALC[G]= G==="end"? Math.min(75,Math.max(30,Math.round(n))) : n; } renderCalc(); return; }
     if(!P) return;
-    const p=CALC[P];
-    if(k==="preset"){ if(e.type!=="change") return; CALC[P]=JSON.parse(JSON.stringify({key:t.value,...PRESETS[t.value]})); route(true); return; }
+    const p=CALC.P[P];
+    if(k==="preset"){ if(e.type!=="change") return; CALC.P[P]=newProfile(t.value); route(true); document.getElementById(`${P}-preset`)?.focus(); return; }
     const n=parseFloat(t.value); if(isNaN(n)) return;
     if(k==="pa") p.phases[+t.dataset.i][0]=n;
     else if(k==="ps") p.phases[+t.dataset.i][1]=n;
@@ -713,14 +1093,15 @@ function route(keepScroll){
   const v = document.getElementById("view");
   const p = PATHS.find(x=>x.id===h);
   v.oninput = v.onchange = v.onclick = null;
-  v.innerHTML = h==="compare"?compare(): h==="sources"?sources(): h==="calculator"?calculator(): h==="news"?newsPage(): p?pathPage(p): home();
+  v.innerHTML = h==="compare"?compare(): h==="sources"?sources(): h==="calculator"?calculator(): h==="news"?newsPage(): h==="college"?collegeHub(): p?pathPage(p): home();
   if(h==="calculator"){ bindCalc(); renderCalc(); }
+  if(h==="college") bindHub();
   if(h==="news"){ bindNews(); renderNews(); loadNews(); }
   document.querySelectorAll("nav.main a").forEach(a=>{
     const t=a.getAttribute("href").slice(1);
     if(t===h || (t==="home" && !["compare","sources","calculator","news"].includes(h))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
-  document.title = (p? p.name+" · " : h==="compare"?"Compare paths · ": h==="sources"?"Sources · ": h==="calculator"?"Calculator · ": h==="news"?"What's changing · ":"") + "Paths Forward Georgia";
+  document.title = (p? p.name+" · " : h==="compare"?"Compare paths · ": h==="sources"?"Sources · ": h==="calculator"?"Calculator · ": h==="news"?"What's changing · ": h==="college"?"STEM vs. liberal arts · ":"") + "Paths Forward Georgia";
   if(keepScroll!==true) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", ()=>route());

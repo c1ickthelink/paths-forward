@@ -9,15 +9,18 @@ A parent-facing site that compares the paths after high school — four-year col
 - `index.html` — the whole site in one file (no build step). Views are hash routes:
   - `#home` — headline stats, earnings-by-education chart, path cards
   - `#compare` — all six paths side by side
-  - `#college`, `#technical`, `#apprenticeship`, `#military`, `#work`, `#entrepreneurship` — path pages (looks like at years 1/5/10, who it fits, grade-by-grade guide, numbers, risks, resources)
-  - `#calculator` — what-if projection of two profiles' net worth over a working life
+  - `#college-stem`, `#college-liberal-arts`, `#technical`, `#apprenticeship`, `#military`, `#work`, `#entrepreneurship` — path pages (looks like at years 1/5/10, who it fits, grade-by-grade guide, numbers, risks, resources)
+  - `#college` — STEM vs. liberal arts side by side, a scatter of all 73 majors (pay vs. underemployment), career-specific degrees, and a sortable table of every major
+  - `#calculator` — what-if projection of up to three profiles' net worth over a working life; presets for each path and for specific majors
   - `#news` — "What's changing": headlines from approved labor-market sources, tagged by path
   - `#sources` — every source, year, and caveat
 
 ## Data
 
 All content lives in one block at the top of the `<script>` in `index.html`:
-`SOURCES`, `HEADLINES`, `EDPAYS`, `PATHS`, and `PRESETS` (calculator). Each number carries a `conf` value:
+`SOURCES`, `HEADLINES`, `EDPAYS`, `MAJORS`, `PATHS`, and `PRESETS` (calculator).
+
+`MAJORS` is the NY Fed's outcomes-by-major table (73 majors; February 2026 release, 2024 data). Each row carries a field (Engineering, Social sciences, Health, ...), and each field maps to STEM, liberal arts, or career-specific in `GROUPS`; that grouping is ours. "Middle major" figures are medians across the majors in a group, not weighted by enrollment. When the NY Fed publishes its next annual table (usually February), update `MAJORS` and re-check the figures quoted in the two college paths' `numbers` and `looks`. Each number carries a `conf` value:
 
 | conf | meaning |
 |---|---|
