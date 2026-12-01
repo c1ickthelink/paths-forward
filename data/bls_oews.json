@@ -1,0 +1,252 @@
+{
+ "year": "2025",
+ "fetched": "2026-12-01T18:33+00:00",
+ "source": "BLS Public Data API, OEWS",
+ "messages": [
+  "batch 0: REQUEST_SUCCEEDED Series does not exist for Series OEUS130000000000049908113",
+  "batch 1: REQUEST_SUCCEEDED ",
+  "batch 2: REQUEST_SUCCEEDED "
+ ],
+ "occupations": {
+  "472111": {
+   "name": "Electricians",
+   "US": {
+    "median": 63190,
+    "p10": 42640,
+    "p25": 49430,
+    "p75": 83940
+   },
+   "GA": {
+    "median": 58320
+   }
+  },
+  "472152": {
+   "name": "Plumbers, pipefitters, and steamfitters",
+   "US": {
+    "median": 63800
+   },
+   "GA": {
+    "median": 57200
+   }
+  },
+  "499021": {
+   "name": "HVACR mechanics and installers",
+   "US": {
+    "median": 61010,
+    "p10": 40050,
+    "p25": 48360,
+    "p75": 77060
+   },
+   "GA": {
+    "median": 56390
+   }
+  },
+  "472031": {
+   "name": "Carpenters",
+   "US": {
+    "median": 60580
+   },
+   "GA": {
+    "median": 49350
+   }
+  },
+  "499051": {
+   "name": "Electrical power-line installers and repairers",
+   "US": {
+    "median": 95320,
+    "p10": 51470,
+    "p25": 67270,
+    "p75": 109740
+   },
+   "GA": {
+    "median": 80080
+   }
+  },
+  "474021": {
+   "name": "Elevator and escalator installers and repairers",
+   "US": {
+    "median": 109910
+   },
+   "GA": {
+    "median": 83500
+   }
+  },
+  "472231": {
+   "name": "Solar photovoltaic installers",
+   "US": {
+    "median": 53140
+   },
+   "GA": {
+    "median": 47790
+   }
+  },
+  "499081": {
+   "name": "Wind turbine service technicians",
+   "US": {
+    "median": 64120
+   },
+   "GA": {
+    "median": null
+   }
+  },
+  "472073": {
+   "name": "Operating engineers and other construction equipment operators",
+   "US": {
+    "median": 59850
+   },
+   "GA": {
+    "median": 47880
+   }
+  },
+  "472061": {
+   "name": "Construction laborers",
+   "US": {
+    "median": 47120
+   },
+   "GA": {
+    "median": 38990
+   }
+  },
+  "472181": {
+   "name": "Roofers",
+   "US": {
+    "median": 55440
+   },
+   "GA": {
+    "median": 46940
+   }
+  },
+  "493023": {
+   "name": "Automotive service technicians and mechanics",
+   "US": {
+    "median": 50620
+   },
+   "GA": {
+    "median": 49060
+   }
+  },
+  "493031": {
+   "name": "Bus and truck mechanics and diesel engine specialists",
+   "US": {
+    "median": 61770
+   },
+   "GA": {
+    "median": 61370
+   }
+  },
+  "493011": {
+   "name": "Aircraft mechanics and service technicians",
+   "US": {
+    "median": 79870
+   },
+   "GA": {
+    "median": 75640
+   }
+  },
+  "533032": {
+   "name": "Heavy and tractor-trailer truck drivers",
+   "US": {
+    "median": 58640
+   },
+   "GA": {
+    "median": 57050
+   }
+  },
+  "514121": {
+   "name": "Welders, cutters, solderers, and brazers",
+   "US": {
+    "median": 53750,
+    "p10": 39240,
+    "p25": 46790,
+    "p75": 63010
+   },
+   "GA": {
+    "median": 48430
+   }
+  },
+  "514041": {
+   "name": "Machinists",
+   "US": {
+    "median": 58750
+   },
+   "GA": {
+    "median": 52610
+   }
+  },
+  "499041": {
+   "name": "Industrial machinery mechanics",
+   "US": {
+    "median": 64520
+   },
+   "GA": {
+    "median": 61130
+   }
+  },
+  "499071": {
+   "name": "Maintenance and repair workers, general",
+   "US": {
+    "median": 49590
+   },
+   "GA": {
+    "median": 47680
+   }
+  },
+  "291292": {
+   "name": "Dental hygienists",
+   "US": {
+    "median": 98100,
+    "p10": 74880,
+    "p25": 83570,
+    "p75": 108480
+   },
+   "GA": {
+    "median": 95490
+   }
+  },
+  "291126": {
+   "name": "Respiratory therapists",
+   "US": {
+    "median": 82280
+   },
+   "GA": {
+    "median": 83700
+   }
+  },
+  "292034": {
+   "name": "Radiologic technologists and technicians",
+   "US": {
+    "median": 80110
+   },
+   "GA": {
+    "median": 74550
+   }
+  },
+  "292032": {
+   "name": "Diagnostic medical sonographers",
+   "US": {
+    "median": 96590
+   },
+   "GA": {
+    "median": 83250
+   }
+  },
+  "292061": {
+   "name": "Licensed practical and licensed vocational nurses",
+   "US": {
+    "median": 64400
+   },
+   "GA": {
+    "median": 62030
+   }
+  },
+  "319092": {
+   "name": "Medical assistants",
+   "US": {
+    "median": 45690
+   },
+   "GA": {
+    "median": 41600
+   }
+  }
+ }
+}
