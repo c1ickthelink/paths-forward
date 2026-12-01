@@ -168,6 +168,8 @@ legend{font-size:13px;font-weight:700;color:var(--muted);padding:0 6px}
 .chartscroll{overflow-x:auto}
 .chartbox{position:relative;min-width:600px}
 .chartbox svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.chartbox.narrow{min-width:0}
+.chartbox svg:focus:not(:focus-visible){outline:none}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:14px;min-width:220px;max-width:300px;z-index:5;opacity:0;transition:opacity .08s}
 .tip.on{opacity:1}
 .tip .tt{font-weight:700;margin-bottom:2px}
@@ -179,6 +181,7 @@ legend{font-size:13px;font-weight:700;color:var(--muted);padding:0 6px}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;border-top:4px solid var(--sc);display:flex;flex-direction:column;gap:14px}
 .sidehead{display:flex;align-items:center;gap:4px}
 .sidehead h2{margin-right:auto}
+.sidehead .small{white-space:nowrap}
 .side .hl{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.1}
 .side .arrow{color:var(--muted);font-weight:500;font-size:22px}
 .side .tablewrap{border-radius:10px}
@@ -192,6 +195,26 @@ th button.sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px;
 th .arr{font-size:10px}
 tr.allrow td{font-weight:700;background:var(--bg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Trades */
+.sides.fams{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.side.fam{border-top-width:1px;--sc:var(--line)}
+.sides.rts3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.rts{display:flex;gap:4px 14px;flex-wrap:wrap}
+.key.sq{width:12px;height:12px;border-radius:3px}
+.key.tick{width:3px;height:16px;border-radius:1px;--sc:var(--ink)}
+table.trades{min-width:960px;font-size:14px}
+table.trades th,table.trades td{padding:10px 10px}
+table.trades tr:not(.detail) td{white-space:nowrap}
+button.rowbtn{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;font-weight:600}
+button.rowbtn:hover{color:var(--accent)}
+button.rowbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.chev{display:inline-block;width:10px;color:var(--muted);font-size:12px}
+tr.opened td{border-bottom-color:transparent}
+tr.detail td{background:var(--bg);padding-top:12px;padding-bottom:16px}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;font-size:14px}
+.dgrid p+p{margin-top:4px}
+.dk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr;position:sticky;left:14px;width:calc(100vw - 80px)}}
 @media (prefers-reduced-motion: reduce){a.card{transition:none}a.card:hover{transform:none}.tip{transition:none}}
 </style>
 </head>
@@ -225,7 +248,12 @@ const SOURCES = {
   debt: {short:"LendingTree analysis of College Board data", title:"LendingTree analysis of College Board / NPSAS data (via MoneyLion, 2026)", url:"https://www.moneylion.com/learn/debt/student-loans/what-is-the-average-student-loan-debt", year:"Class of 2024", note:"Average among bachelor's recipients who borrowed (about 47% did). Secondary compilation; swap for College Board Trends in Student Aid directly."},
   cb_tuition: {title:"College Board, Trends in College Pricing 2024 (as compiled)", url:"https://research.collegeboard.org/trends/college-pricing", year:"2024–25", note:"National published tuition and fees. Georgia figures and HOPE/Zell coverage still to add."},
   bls_bed: {title:"BLS Business Employment Dynamics, establishment age and survival", url:"https://www.bls.gov/bdm/bdmage.htm", year:"Cohort opened Mar 2020", note:"An establishment 'closing' includes owners who retire, sell or move, not only failures."},
-  oews_trades: {title:"BLS Occupational Employment and Wage Statistics, May 2025 (electricians, plumbers, HVAC)", url:"https://www.bls.gov/oes/current/oes472111.htm", year:"May 2025", note:"National medians. Georgia medians to add from GA DOL / OEWS state tables."},
+  bls_oews: {short:"BLS wage data (OEWS)", title:"BLS Occupational Employment and Wage Statistics, May 2025: U.S. and Georgia", url:"https://www.bls.gov/oes/", year:"May 2025", note:"Median yearly pay for wage and salary workers, for the U.S. and Georgia statewide. Self-employed owners aren't included. Pulled from the BLS public data API by this site's 'Refresh BLS wage data' Action; the U.S. medians match the Employment Projections table. The calculator's trade presets also use the U.S. 10th, 25th, and 75th percentiles."},
+  bls_ep: {short:"BLS Employment Projections", title:"BLS Employment Projections 2025–35, Table 1.2: occupational projections and worker characteristics", url:"https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm", year:"2025–35", note:"Projected 10-year growth; average openings per year, which include replacing workers who retire or move to other jobs; percent self-employed; and the typical education and on-the-job training to get in. BLS training lengths: short-term = 1 month or less, moderate-term = 1 to 12 months, long-term = more than 12 months."},
+  bls_ooh: {short:"BLS Occupational Outlook Handbook", title:"BLS Occupational Outlook Handbook, occupation profiles", url:"https://www.bls.gov/ooh/", year:"2025–35 edition", note:"Training, licensing, and working-conditions notes for each job in the trades table, summarized in our words. Each job's details row links to its profile."},
+  bls_appr: {short:"BLS on apprenticeships", title:"BLS Career Outlook, Apprenticeships: Occupations and outlook", url:"https://www.bls.gov/careeroutlook/2017/article/apprenticeships_occupations-and-outlook.htm", year:"2017", note:"Apprenticeships can take as little as 12 months or as long as 6 years; registered programs end with a nationally recognized certificate."},
+  ga_sclb: {short:"Georgia construction licensing rules", title:"Georgia State Construction Industry Licensing Board, Rule Chapter 121-3, Application for Licensure", url:"https://rules.sos.ga.gov/GAC/121-3", year:"Current rules", note:"Electrical contractors must be at least 21, document 4 years of experience, and pass an exam. Master and journeyman plumbers need documented experience and an exam. The same board licenses conditioned air (HVAC) contractors."},
+  gsfc_hope: {short:"Georgia HOPE programs", title:"Georgia Student Finance Commission, HOPE Grant, HOPE Career Grant, and HOPE Scholarship", url:"https://gsfc.georgia.gov/hope", year:"2026", note:"HOPE Grant: tuition help for certificate and diploma programs; students must keep a 2.0 college GPA. HOPE Career Grant: added to the HOPE Grant for approved high-demand programs, and TCSG says the two together cover all tuition in those programs (tcsg.edu/free-tuition). HOPE Scholarship: degree programs, including associate degrees; requires a 3.0 high school GPA. Some fees and books may not be covered."},
   oews_work: {title:"BLS OEWS, first-line supervisors of retail and food service workers, May 2025", url:"https://www.bls.gov/oes/current/oes411011.htm", year:"May 2025", note:"National medians, retrieved via secondary compilations; verify against BLS tables before launch."},
   tcsg: {title:"Technical College System of Georgia, AY2025 graduates and placement", url:"https://www.tcsg.edu/technical-college-system-of-georgia-celebrates-highest-number-of-graduates-in-history/", year:"AY 2025", note:"'Placement' counts graduates who got a job OR continued their education. Self-reported."},
   dol_appr: {title:"U.S. DOL, apprenticeship.gov career-seeker materials", url:"https://www.apprenticeship.gov", year:"2026", note:"Promotional summary figures; methodology varies by state data source. National completion rates not published here."},
@@ -243,7 +271,7 @@ const HEADLINES = [
   {big:"61.1%", lbl:"of college starters finished any credential within 6 years", sub:"The rest stopped out or were still enrolled", conf:"strong", src:"nsc_completion"},
   {big:"42%", lbl:"of recent college grads work jobs that don't need a degree", sub:"Recent-grad unemployment ~5.6%", conf:"strong", src:"nyfed"},
   {big:"$29,560", lbl:"average debt for bachelor's grads who borrowed", sub:"About 47% of grads borrowed", conf:"limited", src:"debt"},
-  {big:"$63,190", lbl:"median pay, electricians (plumbers $63,800)", sub:"No bachelor's degree required", conf:"strong", src:"oews_trades"},
+  {big:"$63,190", lbl:"median pay, electricians (Georgia: $58,320)", sub:"Plumbers $63,800 · no bachelor's degree required", conf:"strong", src:"bls_oews"},
   {big:"51%", lbl:"of new businesses still operating after 5 years", sub:"78% after 1 year, 35% after 10", conf:"strong", src:"bls_bed"}
 ];
 
@@ -333,6 +361,154 @@ const MAJORS = [
   ["Social Services", "Applied & public service", 1.9, 30.1, 43000, 60000, 53.8]
 ];
 const MAJORS_ALL = {un:4.2, under:39.4, early:58000, mid:87000, grad:39.3};
+
+/* BEGIN TRADES: generated by scripts/make_trades_block.py from data/bls_ep_trades.json and data/bls_oews.json.
+   Edit those files and rerun the script; don't edit these rows by hand.
+   [soc, name, BLS title, family, route, U.S. median, Georgia median, growth % 2025-35,
+    openings per year (thousands), % self-employed, typical entry education, typical on-the-job training]
+   Pay: OEWS May 2025. route: appr = apprenticeship, tech = certificate or associate degree, job = trained on the job. */
+const TRADES = [
+  ["472111", "Electricians", "Electricians", "construction", "appr", 63190, 58320, 9.2, 72.7, 7.1, "High school diploma or equivalent", "Apprenticeship"],
+  ["472152", "Plumbers & pipefitters", "Plumbers, pipefitters, and steamfitters", "construction", "appr", 63800, 57200, 6.8, 42.0, 8.0, "High school diploma or equivalent", "Apprenticeship"],
+  ["499021", "HVAC technicians", "Heating, air conditioning, and refrigeration mechanics and installers", "construction", "tech", 61010, 56390, 10.9, 40.6, 6.3, "Postsecondary nondegree award", "Long-term on-the-job training"],
+  ["472031", "Carpenters", "Carpenters", "construction", "appr", 60580, 49350, 3.9, 62.8, 25.1, "High school diploma or equivalent", "Apprenticeship"],
+  ["499051", "Power-line installers", "Electrical power-line installers and repairers", "construction", "job", 95320, 80080, 10.3, 10.9, 0.3, "High school diploma or equivalent", "Long-term on-the-job training"],
+  ["474021", "Elevator installers", "Elevator and escalator installers and repairers", "construction", "appr", 109910, 83500, 5.7, 1.9, null, "High school diploma or equivalent", "Apprenticeship"],
+  ["472231", "Solar installers", "Solar photovoltaic installers", "construction", "job", 53140, 47790, 36.5, 4.2, null, "High school diploma or equivalent", "Moderate-term on-the-job training"],
+  ["499081", "Wind turbine technicians", "Wind turbine service technicians", "construction", "tech", 64120, null, 29.5, 1.5, 14.7, "Postsecondary nondegree award", "Long-term on-the-job training"],
+  ["472073", "Equipment operators", "Operating engineers and other construction equipment operators", "construction", "job", 59850, 47880, 4.6, 39.2, 2.3, "High school diploma or equivalent", "Moderate-term on-the-job training"],
+  ["472061", "Construction laborers", "Construction laborers", "construction", "job", 47120, 38990, 7.3, 120.0, 26.9, "No formal educational credential", "Short-term on-the-job training"],
+  ["472181", "Roofers", "Roofers", "construction", "job", 55440, 46940, 5.3, 12.0, 19.8, "No formal educational credential", "Moderate-term on-the-job training"],
+  ["493023", "Auto technicians", "Automotive service technicians and mechanics", "vehicles", "tech", 50620, 49060, 5.0, 66.2, 14.6, "Postsecondary nondegree award", "Short-term on-the-job training"],
+  ["493031", "Diesel technicians", "Bus and truck mechanics and diesel engine specialists", "vehicles", "job", 61770, 61370, 3.6, 24.4, 5.9, "High school diploma or equivalent", "Long-term on-the-job training"],
+  ["493011", "Aircraft mechanics", "Aircraft mechanics and service technicians", "vehicles", "tech", 79870, 75640, 5.4, 11.4, 0.8, "Postsecondary nondegree award", "None"],
+  ["533032", "Truck drivers (CDL)", "Heavy and tractor-trailer truck drivers", "vehicles", "tech", 58640, 57050, 3.8, 214.5, 7.3, "Postsecondary nondegree award", "Short-term on-the-job training"],
+  ["514121", "Welders", "Welders, cutters, solderers, and brazers", "industrial", "job", 53750, 48430, 2.4, 40.3, 4.3, "High school diploma or equivalent", "Moderate-term on-the-job training"],
+  ["514041", "Machinists", "Machinists", "industrial", "job", 58750, 52610, 1.0, 26.1, 0.5, "High school diploma or equivalent", "Long-term on-the-job training"],
+  ["499041", "Industrial machinery mechanics", "Industrial machinery mechanics", "industrial", "job", 64520, 61130, 17.8, 44.4, 1.3, "High school diploma or equivalent", "Long-term on-the-job training"],
+  ["499071", "General maintenance workers", "Maintenance and repair workers, general", "industrial", "job", 49590, 47680, 4.2, 148.7, 0.9, "High school diploma or equivalent", "Moderate-term on-the-job training"],
+  ["291292", "Dental hygienists", "Dental hygienists", "health", "tech", 98100, 95490, 8.0, 15.0, 1.3, "Associate's degree", "None"],
+  ["291126", "Respiratory therapists", "Respiratory therapists", "health", "tech", 82280, 83700, 8.5, 8.6, null, "Associate's degree", "None"],
+  ["292034", "Radiologic technologists", "Radiologic technologists and technicians", "health", "tech", 80110, 74550, 5.0, 13.0, 0.4, "Associate's degree", "None"],
+  ["292032", "Sonographers", "Diagnostic medical sonographers", "health", "tech", 96590, 83250, 13.9, 6.0, 1.1, "Associate's degree", "None"],
+  ["292061", "Licensed practical nurses", "Licensed practical and licensed vocational nurses", "health", "tech", 64400, 62030, 3.0, 51.8, 0.9, "Postsecondary nondegree award", "None"],
+  ["319092", "Medical assistants", "Medical assistants", "health", "tech", 45690, 41600, 12.9, 109.7, 0.2, "Postsecondary nondegree award", "None"]
+];
+/* U.S. pay percentiles for the calculator presets: [10th, 25th, median, 75th] */
+const TRADE_PCT = {
+  "472111": [42640, 49430, 63190, 83940],
+  "499021": [40050, 48360, 61010, 77060],
+  "499051": [51470, 67270, 95320, 109740],
+  "514121": [39240, 46790, 53750, 63010],
+  "291292": [74880, 83570, 98100, 108480]
+};
+/* END TRADES */
+
+/* Training, licensing, and working conditions for each trade, in our words, from the BLS Occupational
+   Outlook Handbook (ooh = the profile's path under bls.gov/ooh/). Georgia licensing lines come from the
+   State Construction Industry Licensing Board rules (source ga_sclb). */
+const TRADE_NOTES = {
+  "472111": {ooh:"construction-and-extraction/electricians",
+    training:"Most learn through a 4- or 5-year apprenticeship; some start at a technical school.",
+    license:"Most states require a license. In Georgia, electrical contractors must be at least 21, show 4 years of experience, and pass an exam.",
+    risk:"Shocks, falls, and burns are the common injuries, and accidents can be fatal."},
+  "472152": {ooh:"construction-and-extraction/plumbers-pipefitters-and-steamfitters",
+    training:"Most learn through a 4- or 5-year apprenticeship.",
+    license:"Most states and some localities require a license. Georgia licenses journeyman and master plumbers; both take documented experience and an exam.",
+    risk:"Cuts from sharp tools, burns from hot pipes and soldering, and falls from ladders."},
+  "499021": {ooh:"installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers",
+    training:"Usually a technical college program of 6 months to 2 years, then more learning on the job.",
+    license:"Federal rules require refrigerant-handling certification for nearly all HVAC technicians. Some states and localities license technicians, and Georgia licenses HVAC (conditioned air) contractors.",
+    risk:"One of the highest injury and illness rates of any job."},
+  "472031": {ooh:"construction-and-extraction/carpenters",
+    training:"Most learn on the job or through an apprenticeship.",
+    license:"BLS lists no license, but says carpenters must complete OSHA's 10-hour safety course.",
+    risk:"Strains from lifting heavy materials, plus falls, slips, and trips."},
+  "499051": {ooh:"installation-maintenance-and-repair/line-installers-and-repairers",
+    training:"Usually an apprenticeship or employer training; apprentices reach journey level in 3 or 4 years. Some community colleges offer 1-year certificates.",
+    license:"No license, but a commercial driver's license (CDL) is usually needed to drive the heavy trucks.",
+    risk:"High-voltage lines, often at great heights; touching a live line can be fatal. Safety training has reduced the danger."},
+  "474021": {ooh:"construction-and-extraction/elevator-installers-and-repairers",
+    training:"Nearly all learn through a 4-year apprenticeship run by a union, an industry group, or an employer.",
+    license:"Most states require a license.",
+    risk:"Falls, electrical burns, and strains from carrying heavy equipment."},
+  "472231": {ooh:"construction-and-extraction/solar-photovoltaic-installers",
+    training:"Trained on the job, usually for 1 month to 1 year.",
+    license:"Some states require a license; certification is optional.",
+    risk:"Falls from ladders and roofs, electrical shocks, and burns from hot equipment."},
+  "499081": {ooh:"installation-maintenance-and-repair/wind-turbine-technicians",
+    training:"Usually a certificate from a technical or community college, then training from the employer or the turbine maker.",
+    license:"Certification isn't required.",
+    risk:"Must be physically able to work at great heights."},
+  "472073": {ooh:"construction-and-extraction/construction-equipment-operators",
+    training:"Many learn on the job, starting on light equipment; others complete a 3- or 4-year apprenticeship.",
+    license:"Often need a commercial driver's license (CDL) to haul equipment to job sites.",
+    risk:"Outdoors in nearly all weather, dirty work, and sometimes lifting over 50 pounds; injuries come from contact with equipment."},
+  "472061": {ooh:"construction-and-extraction/construction-laborers-and-helpers",
+    training:"Learn on the job; BLS rates the training as short-term (a month or less).",
+    license:"Employers often require an OSHA safety certification, and some require a driver's license.",
+    risk:"One of the highest injury and illness rates of any job."},
+  "472181": {ooh:"construction-and-extraction/roofers",
+    training:"Learn on the job; it can take several years to work with every type of roofing.",
+    license:"Most employers require an OSHA safety certification, before or after hiring.",
+    risk:"Physically demanding: climbing, bending, kneeling, and heavy lifting."},
+  "493023": {ooh:"installation-maintenance-and-repair/automotive-service-technicians-and-mechanics",
+    training:"Usually a program in automotive service technology, then a short period of training on the job.",
+    license:"Technicians who work with refrigerants (air conditioning) need EPA certification.",
+    risk:"Lifting heavy parts like tires and working in awkward positions."},
+  "493031": {ooh:"installation-maintenance-and-repair/diesel-service-technicians-and-mechanics",
+    training:"Most learn on the job after high school, though some employers prefer a diesel repair program.",
+    license:"May need a commercial driver's license (CDL) to test-drive trucks and buses; some employers require industry certification.",
+    risk:"Heavy lifting; sprains and cuts are common."},
+  "493011": {ooh:"installation-maintenance-and-repair/aircraft-and-avionics-equipment-mechanics-and-technicians",
+    training:"Usually an FAA-approved aviation maintenance program; some train on the job or in the military.",
+    license:"The FAA requires aircraft maintenance to be done or supervised by a certified mechanic.",
+    risk:"Ladders, scaffolds, and loud engines; workers guard against falls and hearing loss."},
+  "533032": {ooh:"transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers",
+    training:"A truck-driving school or community college program of 3 to 6 months.",
+    license:"Requires a commercial driver's license (CDL).",
+    risk:"One of the highest injury and illness rates of any job, mainly from traffic accidents."},
+  "514121": {ooh:"production/welders-cutters-solderers-and-brazers",
+    training:"Employers often want technical training from a high school program, technical college, or welding school. Even trained beginners get several months of training on the job.",
+    license:"Some states and localities require a license, and some employers require certification.",
+    risk:"Fumes, very hot materials, and the intense light of the welding arc."},
+  "514041": {ooh:"production/machinists-and-tool-and-die-makers",
+    training:"Most train on the job; some complete apprenticeships that last several years.",
+    license:"Certification is optional but can help with advancement.",
+    risk:"Flying metal and machine noise; safety glasses and earplugs are standard."},
+  "499041": {ooh:"installation-maintenance-and-repair/industrial-machinery-mechanics-and-maintenance-workers-and-millwrights",
+    training:"More than a year of training on the job. Millwrights, a related job, usually complete a 3- or 4-year apprenticeship.",
+    license:"BLS lists no license requirement.",
+    risk:"Industrial machines are dangerous; hard hats, safety glasses, steel-toed shoes, gloves, and earplugs are standard."},
+  "499071": {ooh:"installation-maintenance-and-repair/general-maintenance-and-repair-workers",
+    training:"Learn on the job or through apprenticeships or training programs.",
+    license:"Licensing varies by state and locality; electrical or plumbing work may need a specialty license.",
+    risk:"One of the highest injury and illness rates of any job; sprains, cuts, and fractures are common."},
+  "291292": {ooh:"healthcare/dental-hygienists",
+    training:"An associate degree in dental hygiene; programs usually take 3 years.",
+    license:"Every state requires a license.",
+    risk:"Masks, gloves, and safety glasses guard against infectious disease, and x-rays call for radiation safety."},
+  "291126": {ooh:"healthcare/respiratory-therapists",
+    training:"At least an associate degree from an accredited respiratory therapy program.",
+    license:"Every state except Alaska requires a license.",
+    risk:"Exposure to patients with infectious diseases; strains from lifting or turning patients."},
+  "292034": {ooh:"healthcare/radiologic-technologists",
+    training:"Usually an associate degree.",
+    license:"Most states require a license or certification.",
+    risk:"Radiation exposure, kept low with lead aprons, gloves, and shielding."},
+  "292032": {ooh:"healthcare/diagnostic-medical-sonographers",
+    training:"An associate degree or a postsecondary certificate.",
+    license:"Some need a license or certification.",
+    risk:"Long periods standing, and lifting or turning patients."},
+  "292061": {ooh:"healthcare/licensed-practical-and-licensed-vocational-nurses",
+    training:"A certificate or diploma program of about 1 year at a technical or community college; some high schools offer them.",
+    license:"Must pass a licensing exam after a state-approved program.",
+    risk:"Physically demanding, such as bending over patients for long periods."},
+  "319092": {ooh:"healthcare/medical-assistants",
+    training:"A program of about 1 or 2 years at a technical or community college.",
+    license:"Most states don't require certification, but employers may prefer or require it.",
+    risk:"Some spend much of the day standing or walking."}
+};
 const GROUPS = {
   stem:   {label:"STEM",            slot:2, path:"college-stem",         fields:["Engineering","Computing & math","Natural sciences"]},
   la:     {label:"Liberal arts",    slot:3, path:"college-liberal-arts", fields:["Humanities & arts","Social sciences","Communications"]},
@@ -401,37 +577,39 @@ const PATHS = [
     resources:[["STEM vs. liberal arts, all 73 majors side by side","#college"],["NY Fed outcomes by major","https://www.newyorkfed.org/research/college-labor-market"],["College Scorecard (compare a school's programs by field)","https://collegescorecard.ed.gov"],["GAfutures (HOPE, Zell, Dual Enrollment)","https://www.gafutures.org"]]
   },
   {
-    id:"technical", name:"Technical college & trades", short:"Technical",
-    tagline:"A certificate, diploma or associate degree tied to a specific job.",
-    facts:{start:"Months–2 yrs", cost:"$4,050/yr (national public 2-year)", pay:"$61–64k median, core trades"},
+    id:"technical", name:"Technical college & trades", short:"Technical", route:"tech",
+    tagline:"A certificate, diploma, or associate degree for a skilled trade or a health technical job.",
+    facts:{start:"Months–3 yrs", cost:"$4,050/yr (national public 2-year)", pay:"$64k middle of 11 jobs ($46k–$98k)"},
     looks:[
-      {when:"Year 1", text:"In a certificate or diploma program, often while working. Many short programs finish within a year."},
-      {when:"Year 5", text:"Working in the field, often licensed. Pay grows with experience and certifications."},
-      {when:"Year 10", text:"Senior tech, supervisor, or running their own shop. Self-employment is common in the trades."}
+      {when:"Year 1", text:"In a certificate, diploma, or degree program, often while working. LPN programs take about a year, HVAC programs 6 months to 2 years, and dental hygiene usually 3."},
+      {when:"Year 5", text:"Working in the field, often licensed or certified. Pay grows with experience and added certifications."},
+      {when:"Year 10", text:"Senior technician, supervisor, or instructor. Some auto and HVAC technicians open their own shops."}
     ],
     fits:["Learns best by doing","Likes seeing a finished, physical result","Wants to earn sooner with less debt"],
     grades:{
       elem:["Let them build and fix things: Lego, kits, helping with home repairs","Practice measurement and fractions in real tasks"],
       middle:["Look at the CTAE pathway options the high schools offer","Encourage shop, robotics, or maker-space time","Talk to tradespeople you already know about their day"],
-      high:["Pick a CTAE pathway and finish it (completers earn industry credentials)","Dual Enrollment covers TCSG courses; rising 10th graders can take career-technical courses","After the 30-hour cap, the HOPE Career Grant may fund high-demand programs","Get a summer job with a contractor or service company"]
+      high:["Pick a CTAE pathway and finish it (completers earn industry credentials)","Dual Enrollment covers TCSG courses; rising 10th graders can take career-technical courses","After high school, the HOPE Grant helps pay for certificates and diplomas, and the HOPE Career Grant covers the rest of tuition in approved high-demand programs","Get a summer job with a contractor, a repair shop, or a medical office"]
     },
     numbers:[
-      {label:"Median pay, electricians", value:"$63,190", note:"Plumbers $63,800 · HVAC $61,010", conf:"strong", src:"oews_trades"},
+      {label:"Typical pay, 11 jobs usually reached through technical college", value:"$64,400", note:"Middle of their U.S. medians. Range: $45,690 (medical assistants) to $98,100 (dental hygienists)", conf:"strong", src:"bls_oews"},
+      {label:"Typical pay, 6 health technical jobs", value:"$81,200", note:"Sonographers $96,590 · respiratory therapists $82,280. Most need an associate degree", conf:"strong", src:"bls_oews"},
+      {label:"Tuition in approved high-demand programs, Georgia", value:"$0", note:"HOPE Grant + HOPE Career Grant, for eligible Georgia residents. Some fees and books aren't covered", conf:"strong", src:"gsfc_hope"},
       {label:"Median weekly earnings, associate degree (25+)", value:"$1,135", note:"≈ $59k/yr", conf:"strong", src:"bls_edpays"},
       {label:"TCSG 'placement' rate", value:"99%", note:"Job OR continued education. Self-reported; in-field rate is lower", conf:"self", src:"tcsg"},
       {label:"TCSG graduates, AY2025", value:"~47,500", note:"Record high for Georgia's 22 technical colleges", conf:"self", src:"tcsg"}
     ],
-    risks:["Physical wear and injury rates vary a lot by trade","Earnings data misses self-employed owners, so true upside may be understated","Program quality varies; check in-field placement, not just total placement"],
-    resources:[["Technical College System of Georgia","https://www.tcsg.edu"],["GAfutures: Dual Enrollment & HOPE Career Grant","https://www.gafutures.org"],["BLS Occupational Outlook Handbook","https://www.bls.gov/ooh/"]]
+    risks:["Pay depends on the program: medical assistants earn a median $45,690, dental hygienists $98,100","Physical wear and injury rates vary a lot; HVAC technicians have one of the highest injury rates of any job","Program quality varies; check in-field placement, not just total placement"],
+    resources:[["Trades & technical jobs, by occupation","#trades"],["Technical College System of Georgia","https://www.tcsg.edu"],["GAfutures: Dual Enrollment & HOPE Career Grant","https://www.gafutures.org"],["BLS Occupational Outlook Handbook","https://www.bls.gov/ooh/"]]
   },
   {
-    id:"apprenticeship", name:"Apprenticeship", short:"Apprenticeship",
+    id:"apprenticeship", name:"Apprenticeship", short:"Apprenticeship", route:"appr",
     tagline:"A paid job with structured training and a national credential at the end.",
-    facts:{start:"Paid day one", cost:"Usually no tuition", pay:"Rises in steps to journey-level"},
+    facts:{start:"Paid day one", cost:"Usually no tuition", pay:"Rises in steps; electricians' median $63k"},
     looks:[
       {when:"Year 1", text:"Employed and paid at a percentage of full wage, with classroom hours alongside work."},
-      {when:"Year 5", text:"Most programs run 1–5 years. Completers hold a DOL certificate and journey-level pay."},
-      {when:"Year 10", text:"Journeyworker, foreman, or training the next apprentices. Some go on to contracting licenses."}
+      {when:"Year 5", text:"Programs run from about 1 to 6 years; electricians and plumbers usually train for 4 or 5. A registered program ends with a national certificate and journey-level pay."},
+      {when:"Year 10", text:"Journeyworker, foreman, or training the next apprentices. Some earn a contractor license; in Georgia, electrical contractors need 4 years of experience and an exam."}
     ],
     fits:["Wants income and training at the same time","Handles being the new person on a crew","Is ready to commit to one employer or union for years"],
     grades:{
@@ -440,12 +618,15 @@ const PATHS = [
       high:["Ask the school's CTE coordinator about youth apprenticeship partners","Search apprenticeship.gov by occupation and location junior year","Get a driver's license; many sponsors require one","Keep math sharp: many trade entry tests are math-heavy"]
     },
     numbers:[
+      {label:"Median pay, jobs usually entered by apprenticeship (U.S.)", value:"$60,580–$109,910", note:"Electricians $63,190 · plumbers $63,800 · carpenters $60,580 · elevator installers $109,910", conf:"strong", src:"bls_oews"},
+      {label:"The same jobs in Georgia", value:"$49,350–$83,500", note:"Electricians $58,320 · plumbers $57,200 · carpenters $49,350 · elevator installers $83,500", conf:"strong", src:"bls_oews"},
+      {label:"Program length, electricians and plumbers", value:"4–5 years", note:"Elevator installers 4 years; lineworkers reach journey level in 3 or 4", conf:"strong", src:"bls_ooh"},
       {label:"Completers who stay employed", value:"93%", note:"DOL promotional figure", conf:"self", src:"dol_appr"},
       {label:"Average starting salary after completion", value:"~$80k+", note:"DOL-cited; heavily dependent on trade and state", conf:"self", src:"dol_appr"},
       {label:"National completion rate", value:"Not published", note:"Historically mediocre in research; showing it matters", conf:"limited", src:"dol_appr"}
     ],
     risks:["Many apprentices don't finish, and that number is rarely advertised","Getting accepted can be competitive or depend on who you know","Work is tied to the local construction and manufacturing economy"],
-    resources:[["apprenticeship.gov program finder","https://www.apprenticeship.gov"],["Technical College System of Georgia (related instruction)","https://www.tcsg.edu"]]
+    resources:[["Trades & technical jobs, by occupation","#trades"],["apprenticeship.gov program finder","https://www.apprenticeship.gov"],["Technical College System of Georgia (related instruction)","https://www.tcsg.edu"]]
   },
   {
     id:"military", name:"Military", short:"Military",
@@ -572,7 +753,7 @@ function home(){
   </section>
 
   <section class="stack" style="gap:14px">
-    <div class="panel-head"><h2>Explore the paths</h2><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="#compare" class="back">Compare all paths →</a><a href="#college" class="back">STEM vs. liberal arts →</a><a href="#calculator" class="back">Try the what-if calculator →</a><a href="#news" class="back">See what's changing →</a></span></div>
+    <div class="panel-head"><h2>Explore the paths</h2><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="#compare" class="back">Compare all paths →</a><a href="#college" class="back">STEM vs. liberal arts →</a><a href="#trades" class="back">Trades by occupation →</a><a href="#calculator" class="back">Try the what-if calculator →</a><a href="#news" class="back">See what's changing →</a></span></div>
     <div class="cards">
       ${PATHS.map(p=>`<a class="card" href="#${p.id}"><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p>
         <div class="facts"><span>Starts earning: <b>${esc(p.facts.start)}</b></span><span>Cost: <b>${esc(p.facts.cost)}</b></span><span>Pay: <b>${esc(p.facts.pay)}</b></span></div>
@@ -623,6 +804,8 @@ function pathPage(p){
       <div class="numrows">${p.numbers.map(n=>`<div class="numrow"><div><div style="font-weight:600">${esc(n.label)}</div><div class="n">${esc(n.note)}</div></div><div class="v">${esc(n.value)}</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${pill(n.conf)}<span class="small">${srcLink(n.src)}</span></div></div>`).join("")}</div>
     </section>
 
+    ${p.route?routeTrades(p.route):""}
+
     ${p.byField?`<section class="stack" style="gap:12px"><div class="panel-head"><h2>Inside ${p.byField==="stem"?"STEM":"the liberal arts"}, the fields differ a lot</h2><a class="back" href="#college">STEM vs. liberal arts, side by side →</a></div>
       ${fieldTable(p.byField)}<p class="small">${pill("strong")} ${srcLink("nyfed_majors")} <span class="muted">· Middle major in each field. Pay is for full-time workers with only a bachelor's degree.</span></p></section>`:""}
 
@@ -642,7 +825,7 @@ function sources(){
     <p class="lede">Each number on this site comes from one of these sources. Different sources measure different groups of people in different years, so we show each separately rather than chaining them into one funnel.</p></section>
     ${legend()}
     <div class="srcs">${Object.entries(SOURCES).map(([id,s])=>`<div class="s"><div class="id">${esc(id)} · ${esc(s.year)}</div><div style="font-weight:700"><a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a></div><p class="muted small" style="margin-top:4px">${esc(s.note)}</p></div>`).join("")}</div>
-    <div class="callout"><b>Known gaps in this prototype:</b> most figures are national; Georgia-specific medians, TCSG in-field placement by program, apprenticeship completion rates, and Georgia tuition after HOPE are still to add. Several figures came through secondary compilations and are marked "Limited" until checked against the original tables.</div>
+    <div class="callout"><b>Known gaps in this prototype:</b> most figures are national. Georgia pay is shown for trades and technical jobs, but not yet for college majors or the work path. TCSG in-field placement by program, apprenticeship completion rates by trade, and Georgia college costs after HOPE are still to add. Several figures came through secondary compilations and are marked "Limited" until checked against the original tables.</div>
   </div>`;
 }
 
@@ -805,6 +988,205 @@ function bindHub(){
 }
 
 /* =========================================================
+   TRADES BY OCCUPATION — #trades: four families, three routes in
+   ========================================================= */
+const FAMILIES = {
+  construction: {label:"Construction & energy",      short:"Construction"},
+  vehicles:     {label:"Vehicles & transportation",  short:"Vehicles"},
+  industrial:   {label:"Manufacturing & industrial", short:"Manufacturing"},
+  health:       {label:"Health technical",           short:"Health"}
+};
+const ROUTES = {
+  appr: {label:"Apprenticeship",    slot:1, path:"apprenticeship", lower:"apprenticeship"},
+  tech: {label:"Technical college", slot:2, path:"technical",      lower:"technical college"},
+  job:  {label:"On the job",        slot:3, path:null,             lower:"on the job"}
+};
+const TR = TRADES.map(r=>({soc:r[0], name:r[1], title:r[2], family:r[3], route:r[4], us:r[5], ga:r[6], growth:r[7], openings:r[8], self:r[9], edu:r[10], ojt:r[11], ...(TRADE_NOTES[r[0]]||{})}));
+const trade = soc => TR.find(t=>t.soc===soc);
+const byPay = list => [...list].sort((a,b)=>b.us-a.us);
+function tradeStats(list){
+  const withGA = list.filter(t=>t.ga!=null), s = byPay(list);
+  return {n:list.length, us:median(list.map(t=>t.us)), hi:s[0], lo:s[s.length-1],
+    gMin:Math.min(...list.map(t=>t.growth)), gMax:Math.max(...list.map(t=>t.growth)),
+    openings:list.reduce((a,t)=>a+t.openings,0), gaN:withGA.length, gaLower:withGA.filter(t=>t.ga<t.us).length,
+    gaGap:withGA.length? median(withGA.map(t=>(1-t.ga/t.us)*100)) : null};
+}
+const perYr = k => k>=100 ? Math.round(k)+"k" : (Math.round(k*10)/10).toString()+"k";   // openings arrive in thousands
+const pct0 = v => Math.round(v)+"%";
+const routeKey = r => `<span class="key dot" style="--sc:var(--s${ROUTES[r].slot})" aria-hidden="true"></span>`;
+
+function familyPanel(fk){
+  const list = TR.filter(t=>t.family===fk), s = tradeStats(list);
+  const counts = Object.keys(ROUTES).map(r=>[r, list.filter(t=>t.route===r).length]).filter(([,n])=>n);
+  return `<div class="side fam">
+    <div class="sidehead"><h2>${esc(FAMILIES[fk].label)}</h2><span class="muted small">${s.n} jobs</span></div>
+    <div><div class="hl">${usdk(s.us)}</div><p class="muted small">Typical pay: the middle of these jobs' U.S. medians</p></div>
+    <div class="facts"><span>Pay <b>${usdk(s.lo.us)}–${usdk(s.hi.us)}</b></span><span>Growth <b>${pct0(s.gMin)}–${pct0(s.gMax)}</b></span><span>Openings <b>${perYr(s.openings)}/yr</b></span></div>
+    <p class="small">Top pay: ${esc(s.hi.name.toLowerCase())}. Georgia pays less than the U.S. in ${s.gaLower} of ${s.gaN}.</p>
+    <p class="small muted rts">${counts.map(([r,n])=>`<span>${routeKey(r)}${ROUTES[r].label} ${n}</span>`).join("")}</p>
+  </div>`;
+}
+
+const ROUTE_TEXT = {
+  appr:`<p>A paid job plus classroom instruction, run by employers, unions, or colleges. Apprentices earn from the first day, and pay rises as their skills grow. Programs run from about 1 to 6 years; electricians and plumbers usually train for 4 or 5.</p>
+    <p class="small"><b>Cost:</b> usually no tuition. <b>Credential:</b> a registered apprenticeship ends with a nationally recognized certificate.</p>`,
+  tech:`<p>A certificate, diploma, or associate degree from a technical or community college. Truck-driving programs take 3 to 6 months and LPN programs about a year; dental hygiene degrees usually take 3 years.</p>
+    <p class="small"><b>Cost in Georgia:</b> the HOPE Grant helps pay for certificate and diploma programs, and in approved high-demand programs the HOPE Career Grant covers the rest of tuition. Associate degrees fall under the HOPE Scholarship, which requires a 3.0 high school GPA.</p>`,
+  job:`<p>Hired as a helper or trainee and taught at work, sometimes with classes on the side. BLS sorts these jobs by how long it takes to become fully competent: a month or less, 1 to 12 months, or more than a year.</p>
+    <p class="small"><b>Cost:</b> no tuition. But some training first can help: BLS says welding employers often want technical training, and some diesel shops prefer a diesel repair program.</p>`
+};
+function routePanel(rk){
+  const R = ROUTES[rk], list = byPay(TR.filter(t=>t.route===rk)), s = tradeStats(list);
+  return `<div class="side" style="--sc:var(--s${R.slot})">
+    <div class="sidehead"><span class="key dot" aria-hidden="true"></span><h2>${R.label}</h2><span class="muted small">${s.n} jobs</span></div>
+    ${ROUTE_TEXT[rk]}
+    <p class="small"><b>Typical U.S. pay:</b> ${usdk(s.us)} · <b>Range:</b> ${usdk(s.lo.us)}–${usdk(s.hi.us)}</p>
+    <p class="small muted">${list.map(t=>esc(t.name)).join(", ")}</p>
+    ${R.path?`<a class="back" href="#${R.path}">The ${R.lower} path, grade by grade →</a>`:""}
+  </div>`;
+}
+
+let TRADES_VIEW = null;
+function tradesChart(){
+  // Phones get a narrow layout with each name above its bar, so the values stay on screen.
+  const narrow = (window.innerWidth||1200) < 640;
+  const W = narrow ? 330 : 760, L = narrow ? 0 : 216, R = 56, T = 12, famH = 32, B = narrow ? 26 : 42, max = 120000;
+  const rowH = narrow ? 42 : 24;
+  const sx = v => L + v/max*(W-L-R);
+  const rows = []; let y = T;
+  Object.keys(FAMILIES).forEach(fk=>{ rows.push({fk, y}); y += famH; byPay(TR.filter(t=>t.family===fk)).forEach(t=>{ rows.push({t, y}); y += rowH; }); });
+  const H = y + B;
+  let g = `<rect id="tr-hl" x="0" y="0" width="${W}" height="${rowH}" rx="4" fill="var(--ink)" opacity="0.06" visibility="hidden"/>`;
+  if(!narrow) for(let v=0; v<=max; v+=20000) g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${y}" stroke="${v===0?"var(--axis)":"var(--line)"}"/><text class="axis" x="${sx(v)}" y="${y+18}" font-size="12" text-anchor="middle">${v?"$"+v/1000+"k":"$0"}</text>`;
+  g += `<text class="axis" x="${narrow?0:(L+W-R)/2}" y="${H-4}" font-size="12" text-anchor="${narrow?"start":"middle"}">${narrow?"U.S. median yearly pay, May 2025":"Median yearly pay, May 2025"}</text>`;
+  const pts = [];
+  rows.forEach(r=>{
+    if(r.fk){ g += `<text x="0" y="${r.y+22}" font-size="13" font-weight="700">${esc(FAMILIES[r.fk].label)}</text>`; return; }
+    const t = r.t, cy = narrow ? r.y+30 : r.y+rowH/2, end = sx(t.us), gx = t.ga!=null ? sx(t.ga) : null;
+    g += narrow ? `<text x="0" y="${r.y+15}" font-size="13">${esc(t.name)}</text>` : `<text x="${L-10}" y="${cy+4}" font-size="13" text-anchor="end">${esc(t.name)}</text>`;
+    g += `<path d="M${L},${cy-8}H${(end-4).toFixed(1)}a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4H${L}z" fill="var(--s${ROUTES[t.route].slot})"/>`;
+    if(gx!=null) g += `<rect x="${(gx-1.5).toFixed(1)}" y="${cy-11}" width="3" height="22" rx="1" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" paint-order="stroke"/>`;
+    g += `<text x="${(Math.max(end, gx??0)+9).toFixed(1)}" y="${cy+4}" font-size="12" font-weight="600">${usdk(t.us)}</text>`;
+    pts.push({t, x:end, y:cy, y0:r.y, y1:r.y+rowH});
+  });
+  TRADES_VIEW = {W, pts};
+  return `<div class="chartscroll"><div class="chartbox${narrow?" narrow":""}"><svg id="tr-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Bar chart of U.S. median pay for ${TR.length} trades and technical jobs, grouped into four families and colored by the usual way in, with a tick mark for Georgia's median. Arrow keys step through the jobs; the table below lists every value.">${g}</svg><div class="tip" id="tr-tip" aria-live="polite"></div></div></div>`;
+}
+
+const TRH = {filter:"all", sort:"us", dir:-1, open:new Set()};
+const TCOLS = [["name","Job"],["family","Family"],["route","Usual way in"],["us","U.S. median"],["ga","Georgia median"],["growth","10-yr growth"],["openings","Openings/yr"],["self","Self-employed"]];
+function tradesTable(){
+  const val = (t,k) => k==="family" ? FAMILIES[t.family].short : k==="route" ? ROUTES[t.route].label : t[k];
+  const list = TR.filter(t=>TRH.filter==="all"||t.family===TRH.filter).sort((a,b)=>{
+    const va=val(a,TRH.sort), vb=val(b,TRH.sort);
+    if(va==null) return vb==null?0:1; if(vb==null) return -1;   // missing values sort last either way
+    return (typeof va==="string" ? va.localeCompare(vb) : va-vb) * TRH.dir;
+  });
+  const head = TCOLS.map(([k,l])=>{ const on=TRH.sort===k, cls=["name","family","route"].includes(k)?"":"r";
+    return `<th class="${cls}" aria-sort="${on?(TRH.dir>0?"ascending":"descending"):"none"}"><button class="sort" type="button" data-tsort="${k}">${l}<span class="arr" aria-hidden="true">${on?(TRH.dir>0?"▲":"▼"):""}</span></button></th>`; }).join("");
+  const body = list.map(t=>{
+    const open = TRH.open.has(t.soc);
+    return `<tr${open?' class="opened"':""}><td><button class="rowbtn" type="button" data-topen="${t.soc}" aria-expanded="${open}" aria-controls="det-${t.soc}"><span class="chev" aria-hidden="true">${open?"▾":"▸"}</span>${esc(t.name)}</button></td><td>${esc(FAMILIES[t.family].short)}</td><td>${routeKey(t.route)}${ROUTES[t.route].label}</td><td class="r num">${usd(t.us)}</td><td class="r num">${t.ga!=null?usd(t.ga):`<span class="muted">n/a</span>`}</td><td class="r num">${pct(t.growth)}</td><td class="r num">${perYr(t.openings)}</td><td class="r num">${t.self!=null?pct(t.self):`<span class="muted">n/a</span>`}</td></tr>
+    <tr class="detail" id="det-${t.soc}"${open?"":" hidden"}><td colspan="${TCOLS.length}"><div class="dgrid">
+      <div><div class="dk">How people get in</div><p>${esc(t.training||"")} <span class="muted">BLS typical entry: ${esc(t.edu.toLowerCase())}${t.ojt!=="None"?"; "+esc(t.ojt.toLowerCase()):""}.</span></p></div>
+      <div><div class="dk">License</div><p>${esc(t.license||"")}</p></div>
+      <div><div class="dk">On the job</div><p>${esc(t.risk||"")}</p></div>
+      <div><div class="dk">BLS occupation</div><p>${esc(t.title)} <span class="muted">(${t.soc.slice(0,2)}-${t.soc.slice(2)})</span></p>${t.ooh?`<p><a href="https://www.bls.gov/ooh/${t.ooh}.htm" target="_blank" rel="noopener">BLS career profile</a></p>`:""}</div>
+    </div></td></tr>`;
+  }).join("");
+  return `<table class="majors trades"><caption class="sr">Trades and technical jobs: pay, growth, openings, and self-employment. ${list.length} shown. Each job has a details row with training, licensing, and work conditions.</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function tradesHub(){
+  const all = tradeStats(TR), dsl = trade("493031");
+  const chips = [["all",`All ${TR.length}`],...Object.entries(FAMILIES).map(([k,f])=>[k,f.label])]
+    .map(([k,l])=>`<button class="chip" type="button" data-tf="${k}" aria-pressed="${TRH.filter===k}">${esc(l)}</button>`).join("");
+  return `<div class="stack">
+    <section><a class="back" href="#home">← All paths</a>
+      <div class="eyebrow" style="margin-top:12px">Trades & technical jobs, by occupation</div><h1>Which trades pay, and how people get in</h1>
+      <p class="lede">"The trades" covers jobs with median pay from about ${usdk(all.lo.us)} to ${usdk(all.hi.us)}. Here are ${TR.length} common ones in four families, with U.S. and Georgia pay, 10-year growth, yearly openings, and the usual way in.</p></section>
+
+    <div class="sides fams">${Object.keys(FAMILIES).map(familyPanel).join("")}</div>
+
+    <div class="callout ok"><b>What stands out.</b> Pay more than doubles from the bottom of this list (${esc(all.lo.name.toLowerCase())}, ${usd(all.lo.us)}) to the top (${esc(all.hi.name.toLowerCase())}, ${usd(all.hi.us)}). Health technical jobs pay the most as a group, but most need an associate degree. Georgia pays less than the U.S. median in ${all.gaLower} of the ${all.gaN} jobs with Georgia data, typically about ${Math.round(all.gaGap)}% less. And growth isn't the same as opportunity: ${esc(dsl.name.toLowerCase())} are projected to grow just ${pct(dsl.growth)} in 10 years, but BLS still expects about ${usd(dsl.openings*1000).slice(1)} openings a year, mostly to replace workers who retire or change careers.</div>
+
+    <section class="stack" style="gap:14px">
+      <h2>Three ways in</h2>
+      <div class="sides rts3">${Object.keys(ROUTES).map(routePanel).join("")}</div>
+      <p class="muted small">Each job sits on the route BLS lists as the typical way in. Many have more than one: some electricians start at a technical school, and some lineworkers earn a 1-year community college certificate. Open a job in the table below for details. ${pill("strong")} ${srcLink("bls_ep")} · ${srcLink("bls_ooh")} · ${srcLink("bls_appr")} · ${srcLink("gsfc_hope")}</p>
+    </section>
+
+    <section class="panel chart">
+      <div class="panel-head"><div><h2>Median pay by job</h2><p class="muted small" style="margin-top:4px">Bar color shows the usual way in; the tick mark is Georgia's median. Hover a bar, or focus the chart and use the arrow keys.</p></div>
+        <div class="legend">${Object.keys(ROUTES).map(r=>`<span><span class="key sq" style="--sc:var(--s${ROUTES[r].slot})" aria-hidden="true"></span>${ROUTES[r].label}</span>`).join("")}<span><span class="key tick" aria-hidden="true"></span>Georgia median</span></div></div>
+      ${tradesChart()}
+      <p class="small" style="margin-top:10px">${pill("strong")} ${srcLink("bls_oews")} · ${srcLink("bls_ep")} <span class="muted">· The four families and route labels are ours, based on BLS's typical-entry categories.</span></p>
+    </section>
+
+    <section class="stack" style="gap:12px">
+      <div class="panel-head"><h2>All ${TR.length} jobs</h2><span class="small">${pill("strong")} ${srcLink("bls_ep")} · ${srcLink("bls_ooh")}</span></div>
+      <div class="chips" role="group" aria-label="Show family">${chips}</div>
+      <div class="tablewrap" id="trades-table">${tradesTable()}</div>
+      <p class="muted small">Pay is the May 2025 median for wage and salary workers. Self-employed owners aren't counted, so pay may be understated where many people run their own business (a quarter of carpenters and construction laborers). Growth and openings are BLS projections for 2025–35; openings include replacing workers who retire or change careers. BLS doesn't publish a Georgia figure for wind turbine technicians. "Typical pay" for a family or route is the middle of its jobs' medians, not weighted by how many people do each job. Select a job for training, licensing, and work conditions; select a column heading to sort.</p>
+    </section>
+  </div>`;
+}
+
+function bindTrades(){
+  const svg = document.getElementById("tr-svg"), tip = document.getElementById("tr-tip"), hl = document.getElementById("tr-hl");
+  const V = TRADES_VIEW; let cur = -1;
+  const show = p=>{
+    hl.setAttribute("y", p.y0); hl.setAttribute("visibility","visible");
+    showTip(tip, svg, V.W, p.x, p.y, t=>{
+      const h = document.createElement("div"); h.className="tt"; h.textContent = p.t.name; t.appendChild(h);
+      const f = document.createElement("div"); f.className="sub";
+      const k = document.createElement("span"); k.className="key dot"; k.style.setProperty("--sc",`var(--s${ROUTES[p.t.route].slot})`);
+      f.append(k, document.createTextNode(`${FAMILIES[p.t.family].label} · ${ROUTES[p.t.route].label}`)); t.appendChild(f);
+      t.appendChild(tipRow("U.S. median", usd(p.t.us)));
+      t.appendChild(tipRow("Georgia median", p.t.ga!=null ? usd(p.t.ga) : "n/a"));
+      t.appendChild(tipRow("Growth, 2025–35", pct(p.t.growth)));
+      t.appendChild(tipRow("Openings per year", usd(p.t.openings*1000).slice(1)));
+    });
+  };
+  const hide = ()=>{ hl.setAttribute("visibility","hidden"); tip.classList.remove("on"); };
+  const at = e=>{ const q = svgPoint(svg, e); const i = V.pts.findIndex(p=>q.y>=p.y0 && q.y<p.y1); if(i>=0){ cur=i; show(V.pts[i]); } else hide(); };
+  if(svg){
+    svg.addEventListener("pointermove", at);
+    svg.addEventListener("pointerdown", at);   // a tap on a phone shows the tooltip too
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("focus", ()=>{ if(cur<0) cur=0; show(V.pts[cur]); });
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e=>{
+      if(e.key==="ArrowDown"||e.key==="ArrowRight") cur=Math.min(V.pts.length-1,cur+1);
+      else if(e.key==="ArrowUp"||e.key==="ArrowLeft") cur=Math.max(0,cur-1);
+      else if(e.key==="Home") cur=0; else if(e.key==="End") cur=V.pts.length-1;
+      else if(e.key==="Escape"){ hide(); return; } else return;
+      e.preventDefault(); show(V.pts[cur]);
+    });
+  }
+  document.getElementById("view").onclick = e=>{
+    const chip = e.target.closest("[data-tf]"), sort = e.target.closest("[data-tsort]"), op = e.target.closest("[data-topen]");
+    if(chip){ TRH.filter = chip.dataset.tf; document.querySelectorAll("[data-tf]").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.tf===TRH.filter))); }
+    else if(sort){ const k=sort.dataset.tsort; if(TRH.sort===k) TRH.dir*=-1; else { TRH.sort=k; TRH.dir=["name","family","route"].includes(k)?1:-1; } }
+    else if(op){ const s=op.dataset.topen; if(TRH.open.has(s)) TRH.open.delete(s); else TRH.open.add(s); }
+    else return;
+    document.getElementById("trades-table").innerHTML = tradesTable();
+    const again = sort ? `[data-tsort="${sort.dataset.tsort}"]` : op ? `[data-topen="${op.dataset.topen}"]` : null;
+    if(again) document.querySelector(again)?.focus();
+  };
+}
+
+/* Mini table on the Technical college and Apprenticeship path pages */
+function routeTrades(rk){
+  const list = byPay(TR.filter(t=>t.route===rk));
+  return `<section class="stack" style="gap:12px"><div class="panel-head"><h2>Jobs people usually reach this way</h2><a class="back" href="#trades">All ${TR.length} trades and technical jobs →</a></div>
+    <div class="tablewrap"><table class="mini"><thead><tr><th>Job</th><th class="r">U.S. median</th><th class="r">Georgia median</th><th class="r">10-yr growth</th><th class="r">Openings/yr</th></tr></thead><tbody>
+    ${list.map(t=>`<tr><td>${esc(t.name)}</td><td class="r num">${usd(t.us)}</td><td class="r num">${t.ga!=null?usd(t.ga):`<span class="muted">n/a</span>`}</td><td class="r num">${pct(t.growth)}</td><td class="r num">${perYr(t.openings)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small">${pill("strong")} ${srcLink("bls_oews")} · ${srcLink("bls_ep")} <span class="muted">· The usual way in is BLS's typical-entry category; many jobs have more than one.</span></p></section>`;
+}
+
+/* =========================================================
    CALCULATOR — theoretical projections, today's dollars
    ========================================================= */
 function degreePreset(label, short, early, mid, extra){
@@ -813,15 +1195,24 @@ function degreePreset(label, short, early, mid, extra){
     saveStart:22, savePct:10, debt:29560, rate:6.5, term:10, school:[18,22],
     note:(extra?extra+" ":"")+`NY Fed medians: ${usd(early)} at ages 22–27 and ${usd(mid)} at 35–45 (full-time, bachelor's only), with a step in between. Debt = average for borrowers ($29,560).`};
 }
+/* Trade presets step up through BLS pay percentiles for everyone in the occupation (U.S., May 2025):
+   10th percentile at the first full-time age, then the 25th, the median, and the 75th. */
+function tradePreset(soc, label, short, plural, ages, intro){
+  const [p10,p25,p50,p75] = TRADE_PCT[soc], [a1,a2,a3,a4] = ages;
+  return {label, short, phases:[[16,6000],[a1,p10],[a2,p25],[a3,p50],[a4,p75]], raise:0.5,
+    saveStart:a1, savePct:10, debt:0, rate:6.5, term:10, school:[18,Math.max(19,a1)],
+    note:`${intro} Pay steps use BLS percentiles for all U.S. ${plural} (May 2025): the 10th (${usd(p10)}) at ${a1}, 25th (${usd(p25)}) at ${a2}, median (${usd(p50)}) at ${a3}, and 75th (${usd(p75)}) from ${a4}. That last step assumes they become senior or lead workers; set it to the median for a cautious case. No debt assumed.`};
+}
 const PRESETS = {
   work:{label:"Restaurant work path → manager (e.g., Chick-fil-A)", short:"Restaurant work path",
     phases:[[16,12000],[18,34000],[22,44080],[30,59440]], raise:0.5,
     saveStart:16, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
     note:"Part-time in high school, full-time at 18, supervisor by 22 (BLS food-service supervisor median $44,080), manager by 30 (BLS food service manager median ~$59,440). Reaching manager by 30 is an assumption; not everyone does."},
-  trades:{label:"Apprenticeship → licensed trade", short:"Apprenticeship → trade",
-    phases:[[16,6000],[18,38000],[22,63190],[30,70000]], raise:0.5,
-    saveStart:18, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
-    note:"Paid apprentice from 18, journey-level by 22 (BLS electrician median $63,190), modest growth after. No tuition debt assumed."},
+  electrician: tradePreset("472111","Apprenticeship → electrician","Electrician","electricians",[18,22,26,35],"Paid apprentice from 18; most electrician apprenticeships take 4 or 5 years."),
+  lineworker:  tradePreset("499051","Apprenticeship → power-line installer (lineworker)","Lineworker","power-line installers",[18,22,26,35],"Apprentice from 18; lineworkers reach journey level in 3 or 4 years."),
+  hvac:        tradePreset("499021","Technical college → HVAC technician","HVAC technician","HVAC technicians",[19,22,26,35],"A 6-month to 2-year technical college program, working full-time from 19."),
+  welder:      tradePreset("514121","Welder (technical training, then on the job)","Welder","welders",[18,22,26,35],"Technical training in high school or after, then several months of training on the job."),
+  dental:      tradePreset("291292","Technical college → dental hygienist","Dental hygienist","dental hygienists",[21,24,28,36],"An associate degree in dental hygiene, usually 3 years; part-time work until 21."),
   military:{label:"Military enlistment → civilian career", short:"Military → civilian",
     phases:[[16,4000],[18,33000],[22,60000],[30,68000]], raise:0.5,
     saveStart:18, savePct:10, debt:0, rate:6.5, term:10, school:[18,22],
@@ -840,7 +1231,8 @@ const PRESETS = {
   college:  degreePreset("College → average across all majors","All majors",58000,87000,"")
 };
 const PRESET_GROUPS = [
-  ["Without a four-year degree",["work","trades","military"]],
+  ["Without a four-year degree",["work","military"]],
+  ["Trades & technical",["electrician","lineworker","hvac","welder","dental"]],
   ["College: STEM",["stem","mecheng","compsci","biology"]],
   ["College: liberal arts",["libarts","psych","history","econ"]],
   ["College: career-specific",["nursing","elemed","business"]],
@@ -904,7 +1296,7 @@ function profForm(id, i){
 function calculator(){
   return `<div class="stack">
     <section><a class="back" href="#home">← Overview</a><h1 style="margin-top:10px">What-if calculator</h1>
-      <p class="lede">Compare up to three paths and see how income, investing, and debt add up over a working life. It starts with a restaurant work path, the middle STEM degree, and the middle liberal arts degree; pick any path or major for each profile. It's a thinking tool, not a forecast: every input is an assumption you can change.</p></section>
+      <p class="lede">Compare up to three paths and see how income, investing, and debt add up over a working life. It starts with a restaurant work path, the middle STEM degree, and the middle liberal arts degree; pick any path, trade, or major for each profile. It's a thinking tool, not a forecast: every input is an assumption you can change.</p></section>
     <section class="panel"><div class="globals">
       <label class="f" for="g-r">Investment return per year (%)<span class="h">After inflation. Stock market long-run is often cited ~5–7%.</span><input type="number" id="g-r" step="0.5" min="0" max="12" value="${CALC.r}" data-g="r"></label>
       <label class="f" for="g-end">Project through age<input type="number" id="g-end" min="30" max="75" value="${CALC.end}" data-g="end"></label>
@@ -1093,15 +1485,16 @@ function route(keepScroll){
   const v = document.getElementById("view");
   const p = PATHS.find(x=>x.id===h);
   v.oninput = v.onchange = v.onclick = null;
-  v.innerHTML = h==="compare"?compare(): h==="sources"?sources(): h==="calculator"?calculator(): h==="news"?newsPage(): h==="college"?collegeHub(): p?pathPage(p): home();
+  v.innerHTML = h==="compare"?compare(): h==="sources"?sources(): h==="calculator"?calculator(): h==="news"?newsPage(): h==="college"?collegeHub(): h==="trades"?tradesHub(): p?pathPage(p): home();
   if(h==="calculator"){ bindCalc(); renderCalc(); }
   if(h==="college") bindHub();
+  if(h==="trades") bindTrades();
   if(h==="news"){ bindNews(); renderNews(); loadNews(); }
   document.querySelectorAll("nav.main a").forEach(a=>{
     const t=a.getAttribute("href").slice(1);
     if(t===h || (t==="home" && !["compare","sources","calculator","news"].includes(h))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
-  document.title = (p? p.name+" · " : h==="compare"?"Compare paths · ": h==="sources"?"Sources · ": h==="calculator"?"Calculator · ": h==="news"?"What's changing · ": h==="college"?"STEM vs. liberal arts · ":"") + "Paths Forward Georgia";
+  document.title = (p? p.name+" · " : h==="compare"?"Compare paths · ": h==="sources"?"Sources · ": h==="calculator"?"Calculator · ": h==="news"?"What's changing · ": h==="college"?"STEM vs. liberal arts · ": h==="trades"?"Trades by occupation · ":"") + "Paths Forward Georgia";
   if(keepScroll!==true) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", ()=>route());

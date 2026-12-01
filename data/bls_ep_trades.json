@@ -1,0 +1,293 @@
+{
+ "source": "BLS Employment Projections 2025-35, Table 1.2: Occupational projections, 2025-35, and worker characteristics, 2025",
+ "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+ "copied": "2026-12-01",
+ "fields": {
+  "name": "Short display name (ours)",
+  "family": "Grouping (ours): construction, vehicles, industrial, health",
+  "title": "BLS occupation title",
+  "growth": "Percent employment change, 2025-35",
+  "openings_k": "Average annual occupational openings, 2025-35, thousands",
+  "self_emp": "Percent self-employed, 2025 (null where BLS shows none)",
+  "education": "Typical education needed for entry",
+  "ojt": "Typical on-the-job training needed to attain competency",
+  "median_2025": "Median annual wage, May 2025 (used only to check the OEWS pull)"
+ },
+ "occupations": {
+  "472111": {
+   "name": "Electricians",
+   "family": "construction",
+   "title": "Electricians",
+   "growth": 9.2,
+   "openings_k": 72.7,
+   "self_emp": 7.1,
+   "education": "High school diploma or equivalent",
+   "ojt": "Apprenticeship",
+   "median_2025": 63190
+  },
+  "472152": {
+   "name": "Plumbers & pipefitters",
+   "family": "construction",
+   "title": "Plumbers, pipefitters, and steamfitters",
+   "growth": 6.8,
+   "openings_k": 42.0,
+   "self_emp": 8.0,
+   "education": "High school diploma or equivalent",
+   "ojt": "Apprenticeship",
+   "median_2025": 63800
+  },
+  "499021": {
+   "name": "HVAC technicians",
+   "family": "construction",
+   "title": "Heating, air conditioning, and refrigeration mechanics and installers",
+   "growth": 10.9,
+   "openings_k": 40.6,
+   "self_emp": 6.3,
+   "education": "Postsecondary nondegree award",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 61010
+  },
+  "472031": {
+   "name": "Carpenters",
+   "family": "construction",
+   "title": "Carpenters",
+   "growth": 3.9,
+   "openings_k": 62.8,
+   "self_emp": 25.1,
+   "education": "High school diploma or equivalent",
+   "ojt": "Apprenticeship",
+   "median_2025": 60580
+  },
+  "499051": {
+   "name": "Power-line installers",
+   "family": "construction",
+   "title": "Electrical power-line installers and repairers",
+   "growth": 10.3,
+   "openings_k": 10.9,
+   "self_emp": 0.3,
+   "education": "High school diploma or equivalent",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 95320
+  },
+  "474021": {
+   "name": "Elevator installers",
+   "family": "construction",
+   "title": "Elevator and escalator installers and repairers",
+   "growth": 5.7,
+   "openings_k": 1.9,
+   "self_emp": null,
+   "education": "High school diploma or equivalent",
+   "ojt": "Apprenticeship",
+   "median_2025": 109910
+  },
+  "472231": {
+   "name": "Solar installers",
+   "family": "construction",
+   "title": "Solar photovoltaic installers",
+   "growth": 36.5,
+   "openings_k": 4.2,
+   "self_emp": null,
+   "education": "High school diploma or equivalent",
+   "ojt": "Moderate-term on-the-job training",
+   "median_2025": 53140
+  },
+  "499081": {
+   "name": "Wind turbine technicians",
+   "family": "construction",
+   "title": "Wind turbine service technicians",
+   "growth": 29.5,
+   "openings_k": 1.5,
+   "self_emp": 14.7,
+   "education": "Postsecondary nondegree award",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 64120
+  },
+  "472073": {
+   "name": "Equipment operators",
+   "family": "construction",
+   "title": "Operating engineers and other construction equipment operators",
+   "growth": 4.6,
+   "openings_k": 39.2,
+   "self_emp": 2.3,
+   "education": "High school diploma or equivalent",
+   "ojt": "Moderate-term on-the-job training",
+   "median_2025": 59850
+  },
+  "472061": {
+   "name": "Construction laborers",
+   "family": "construction",
+   "title": "Construction laborers",
+   "growth": 7.3,
+   "openings_k": 120.0,
+   "self_emp": 26.9,
+   "education": "No formal educational credential",
+   "ojt": "Short-term on-the-job training",
+   "median_2025": 47120
+  },
+  "472181": {
+   "name": "Roofers",
+   "family": "construction",
+   "title": "Roofers",
+   "growth": 5.3,
+   "openings_k": 12.0,
+   "self_emp": 19.8,
+   "education": "No formal educational credential",
+   "ojt": "Moderate-term on-the-job training",
+   "median_2025": 55440
+  },
+  "493023": {
+   "name": "Auto technicians",
+   "family": "vehicles",
+   "title": "Automotive service technicians and mechanics",
+   "growth": 5.0,
+   "openings_k": 66.2,
+   "self_emp": 14.6,
+   "education": "Postsecondary nondegree award",
+   "ojt": "Short-term on-the-job training",
+   "median_2025": 50620
+  },
+  "493031": {
+   "name": "Diesel technicians",
+   "family": "vehicles",
+   "title": "Bus and truck mechanics and diesel engine specialists",
+   "growth": 3.6,
+   "openings_k": 24.4,
+   "self_emp": 5.9,
+   "education": "High school diploma or equivalent",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 61770
+  },
+  "493011": {
+   "name": "Aircraft mechanics",
+   "family": "vehicles",
+   "title": "Aircraft mechanics and service technicians",
+   "growth": 5.4,
+   "openings_k": 11.4,
+   "self_emp": 0.8,
+   "education": "Postsecondary nondegree award",
+   "ojt": "None",
+   "median_2025": 79870
+  },
+  "533032": {
+   "name": "Truck drivers (CDL)",
+   "family": "vehicles",
+   "title": "Heavy and tractor-trailer truck drivers",
+   "growth": 3.8,
+   "openings_k": 214.5,
+   "self_emp": 7.3,
+   "education": "Postsecondary nondegree award",
+   "ojt": "Short-term on-the-job training",
+   "median_2025": 58640
+  },
+  "514121": {
+   "name": "Welders",
+   "family": "industrial",
+   "title": "Welders, cutters, solderers, and brazers",
+   "growth": 2.4,
+   "openings_k": 40.3,
+   "self_emp": 4.3,
+   "education": "High school diploma or equivalent",
+   "ojt": "Moderate-term on-the-job training",
+   "median_2025": 53750
+  },
+  "514041": {
+   "name": "Machinists",
+   "family": "industrial",
+   "title": "Machinists",
+   "growth": 1.0,
+   "openings_k": 26.1,
+   "self_emp": 0.5,
+   "education": "High school diploma or equivalent",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 58750
+  },
+  "499041": {
+   "name": "Industrial machinery mechanics",
+   "family": "industrial",
+   "title": "Industrial machinery mechanics",
+   "growth": 17.8,
+   "openings_k": 44.4,
+   "self_emp": 1.3,
+   "education": "High school diploma or equivalent",
+   "ojt": "Long-term on-the-job training",
+   "median_2025": 64520
+  },
+  "499071": {
+   "name": "General maintenance workers",
+   "family": "industrial",
+   "title": "Maintenance and repair workers, general",
+   "growth": 4.2,
+   "openings_k": 148.7,
+   "self_emp": 0.9,
+   "education": "High school diploma or equivalent",
+   "ojt": "Moderate-term on-the-job training",
+   "median_2025": 49590
+  },
+  "291292": {
+   "name": "Dental hygienists",
+   "family": "health",
+   "title": "Dental hygienists",
+   "growth": 8.0,
+   "openings_k": 15.0,
+   "self_emp": 1.3,
+   "education": "Associate's degree",
+   "ojt": "None",
+   "median_2025": 98100
+  },
+  "291126": {
+   "name": "Respiratory therapists",
+   "family": "health",
+   "title": "Respiratory therapists",
+   "growth": 8.5,
+   "openings_k": 8.6,
+   "self_emp": null,
+   "education": "Associate's degree",
+   "ojt": "None",
+   "median_2025": 82280
+  },
+  "292034": {
+   "name": "Radiologic technologists",
+   "family": "health",
+   "title": "Radiologic technologists and technicians",
+   "growth": 5.0,
+   "openings_k": 13.0,
+   "self_emp": 0.4,
+   "education": "Associate's degree",
+   "ojt": "None",
+   "median_2025": 80110
+  },
+  "292032": {
+   "name": "Sonographers",
+   "family": "health",
+   "title": "Diagnostic medical sonographers",
+   "growth": 13.9,
+   "openings_k": 6.0,
+   "self_emp": 1.1,
+   "education": "Associate's degree",
+   "ojt": "None",
+   "median_2025": 96590
+  },
+  "292061": {
+   "name": "Licensed practical nurses",
+   "family": "health",
+   "title": "Licensed practical and licensed vocational nurses",
+   "growth": 3.0,
+   "openings_k": 51.8,
+   "self_emp": 0.9,
+   "education": "Postsecondary nondegree award",
+   "ojt": "None",
+   "median_2025": 64400
+  },
+  "319092": {
+   "name": "Medical assistants",
+   "family": "health",
+   "title": "Medical assistants",
+   "growth": 12.9,
+   "openings_k": 109.7,
+   "self_emp": 0.2,
+   "education": "Postsecondary nondegree award",
+   "ojt": "None",
+   "median_2025": 45690
+  }
+ }
+}
