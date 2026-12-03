@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T09:02+00:00",
+ "updated": "2026-12-03T13:28+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,24 @@
    "pinned": true
   },
   {
+   "title": "Indeed Hiring Lab and the World Economic Forum: Employers Are Offering More Training, but Not for Those Who May Need It Most",
+   "url": "https://hiringlab.indeed.com/2026/12/02/world-economic-forum-future-of-jobs/",
+   "date": "2026-12-02",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "Fuyao Glass America agrees to pay $400K, provide enhanced safety measures to protect workers after federal investigation",
+   "url": "http://www.dol.gov/newsroom/releases/osha/osha20261202",
+   "date": "2026-12-02",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "technical"
+   ]
+  },
+  {
    "title": "October 2026 JOLTS Report: A Kettle on Low Heat",
    "url": "https://hiringlab.indeed.com/2026/12/01/october-2026-jolts-report/",
    "date": "2026-12-01",
@@ -342,27 +360,11 @@
    "tags": []
   },
   {
-   "title": "Indeed & Glassdoor’s 2027 U.S. Hiring and Worklife Trends Report: Consolidated Methodology",
-   "url": "https://hiringlab.indeed.com/2026/11/18/indeed-glassdoors-2027-u-s-hiring-and-worklife-trends-report-consolidated-methodology/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "Can Workers Predict Job Finding and Job Loss?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
    "date": "2026-11-16",
    "source": "NY Fed: Liberty Street Economics",
    "kind": "research",
-   "tags": []
-  },
-  {
-   "title": "US Department of Labor cites powder coating company for willful toxic substance exposures, repeat violations, proposes more than $1.6M in penalties",
-   "url": "http://www.dol.gov/newsroom/releases/osha/osha20261116",
-   "date": "2026-11-16",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
    "tags": []
   },
   {
