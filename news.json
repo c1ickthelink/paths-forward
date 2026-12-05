@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:43+00:00",
+ "updated": "2026-12-05T19:15+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -584,17 +584,6 @@
    "source": "NY Fed: Liberty Street Economics",
    "kind": "research",
    "tags": []
-  },
-  {
-   "title": "TCSG Foundation Raises More Than $700,000 at Inaugural Pathways to Graduation Gala",
-   "url": "https://www.tcsg.edu/tcsg-foundation-raises-more-than-700000-at-inaugural-pathways-to-graduation-gala/",
-   "date": "2026-09-21",
-   "source": "Technical College System of Georgia",
-   "kind": "georgia",
-   "tags": [
-    "college",
-    "technical"
-   ]
   }
  ],
  "sources": [
@@ -616,7 +605,7 @@
   {
    "name": "Technical College System of Georgia",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "U.S. Department of Labor news",
