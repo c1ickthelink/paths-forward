@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:31+00:00",
+ "updated": "2026-12-08T22:25+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -239,16 +239,6 @@
    ]
   },
   {
-   "title": "How Americans followed the 2026 midterm results",
-   "url": "https://www.pewresearch.org/newsletter/the-briefing/the-briefing-12-3-2026/",
-   "date": "2026-12-03",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "Unemployment Insurance Weekly Claims Report",
    "url": "http://www.dol.gov/newsroom/releases/eta/eta20261203",
    "date": "2026-12-03",
@@ -292,14 +282,6 @@
     "college",
     "technical"
    ]
-  },
-  {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261125",
-   "date": "2026-11-25",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
   },
   {
    "title": "US Labor Market Snapshot — November 2026",
@@ -563,7 +545,7 @@
   {
    "name": "Pew Research Center",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "name": "Technical College System of Georgia",
@@ -573,7 +555,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "Military Times",
