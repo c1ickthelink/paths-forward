@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:25+00:00",
+ "updated": "2026-12-10T01:31+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -189,6 +189,34 @@
    ],
    "note": "Why recruiting rebounded, including a weaker youth job market, and why the Army says most young people can't qualify to serve.",
    "pinned": true
+  },
+  {
+   "title": "Congress moves to raise military and danger pay, increase force size",
+   "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/09/congress-moves-to-raise-military-and-danger-pay-increase-force-size/",
+   "date": "2026-12-10",
+   "source": "Military Times",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
+   "title": "December 2026 FOMC Reaction: A Long Road Back to Price Stability",
+   "url": "https://hiringlab.indeed.com/2026/12/09/december-2026-fomc-reaction/",
+   "date": "2026-12-09",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "Americans’ Views of AI Turned More Negative in 2026",
+   "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+   "date": "2026-12-09",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
   },
   {
    "title": "Americans Increasingly Say They See AI Summaries in Search Results",
@@ -384,14 +412,6 @@
    "tags": []
   },
   {
-   "title": "It’s Not Just the Paycheck: Total Compensation is Under Pressure",
-   "url": "https://hiringlab.indeed.com/2026/11/18/total-compensation-is-under-pressure/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "Can Workers Predict Job Finding and Job Loss?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
    "date": "2026-11-16",
@@ -428,14 +448,6 @@
    "tags": [
     "technical"
    ]
-  },
-  {
-   "title": "Majorities in Both Parties Say Media Criticism Keeps Politicians in Check",
-   "url": "https://www.pewresearch.org/short-reads/2026/11/02/majorities-in-both-parties-say-media-criticism-keeps-politicians-in-check/",
-   "date": "2026-11-02",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": []
   },
   {
    "title": "Evaluating New LinkedIn Labor Market Tightness Indicators",
@@ -560,7 +572,7 @@
   {
    "name": "Military Times",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Military.com",
