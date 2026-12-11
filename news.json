@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:31+00:00",
+ "updated": "2026-12-11T04:25+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,10 +191,82 @@
    "pinned": true
   },
   {
+   "title": "How Americans use search engines to get news",
+   "url": "https://www.pewresearch.org/newsletter/the-briefing/776080/",
+   "date": "2026-12-10",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "title": "About 1 in 5 U.S. Mothers Living With a Partner Are Stay-at-Home Moms",
+   "url": "https://www.pewresearch.org/social-trends/2026/12/10/about-1-in-5-u-s-mothers-living-with-a-partner-are-stay-at-home-moms/",
+   "date": "2026-12-10",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "Methodology",
+   "url": "https://www.pewresearch.org/social-trends/2026/12/10/stay-at-home-moms-methodology/",
+   "date": "2026-12-10",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
+   "url": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
    "title": "Congress moves to raise military and danger pay, increase force size",
    "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/09/congress-moves-to-raise-military-and-danger-pay-increase-force-size/",
    "date": "2026-12-10",
    "source": "Military Times",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
+   "title": "Congress Proposes Two-Tier Military Pay Raises in Latest 2027 Defense Bills",
+   "url": "https://www.military.com/congress-proposes-two-tier-military-pay-raises-in-latest-2027-defense-bills",
+   "date": "2026-12-10",
+   "source": "Military.com",
    "kind": "news",
    "tags": [
     "military"
@@ -281,16 +353,6 @@
    "source": "Indeed Hiring Lab",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "Fuyao Glass America agrees to pay $400K, provide enhanced safety measures to protect workers after federal investigation",
-   "url": "http://www.dol.gov/newsroom/releases/osha/osha20261202",
-   "date": "2026-12-02",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "technical"
-   ]
   },
   {
    "title": "October 2026 JOLTS Report: A Kettle on Low Heat",
@@ -557,7 +619,7 @@
   {
    "name": "Pew Research Center",
    "ok": true,
-   "count": 9
+   "count": 12
   },
   {
    "name": "Technical College System of Georgia",
@@ -567,7 +629,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 4
+   "count": 7
   },
   {
    "name": "Military Times",
@@ -577,7 +639,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Air & Space Forces Magazine",
