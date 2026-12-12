@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:25+00:00",
+ "updated": "2026-12-12T04:12+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,32 @@
    "pinned": true
   },
   {
+   "title": "The Immigrant Optimism Premium Fades",
+   "url": "https://hiringlab.indeed.com/2026/12/11/the-immigrant-optimism-premium-fades/",
+   "date": "2026-12-11",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems",
+   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261211-0",
+   "date": "2026-12-11",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "Troops’ pay raises outlined as Congress debates budget | Headlines",
+   "url": "https://www.militarytimes.com/video/2026/12/11/troops-pay-raises-outlined-as-congress-debates-budget-headlines/",
+   "date": "2026-12-11",
+   "source": "Military Times",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
    "title": "How Americans use search engines to get news",
    "url": "https://www.pewresearch.org/newsletter/the-briefing/776080/",
    "date": "2026-12-10",
@@ -217,6 +243,22 @@
    "tags": []
   },
   {
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
+   "url": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
    "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
    "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
    "date": "2026-12-10",
@@ -234,32 +276,6 @@
    "kind": "data",
    "tags": [
     "work"
-   ]
-  },
-  {
-   "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
-   "url": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
-  },
-  {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
-  },
-  {
-   "title": "Congress moves to raise military and danger pay, increase force size",
-   "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/09/congress-moves-to-raise-military-and-danger-pay-increase-force-size/",
-   "date": "2026-12-10",
-   "source": "Military Times",
-   "kind": "news",
-   "tags": [
-    "military"
    ]
   },
   {
@@ -337,14 +353,6 @@
    "tags": [
     "technical"
    ]
-  },
-  {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261203",
-   "date": "2026-12-03",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
   },
   {
    "title": "Indeed Hiring Lab and the World Economic Forum: Employers Are Offering More Training, but Not for Those Who May Need It Most",
@@ -464,14 +472,6 @@
    "tags": [
     "ai"
    ]
-  },
-  {
-   "title": "Experience Wanted. But Where Do You Get It?",
-   "url": "https://hiringlab.indeed.com/2026/11/18/experience-wanted-but-where-do-you-get-it/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
   },
   {
    "title": "Can Workers Predict Job Finding and Job Loss?",
