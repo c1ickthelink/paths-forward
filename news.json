@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T04:12+00:00",
+ "updated": "2026-12-13T02:56+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -205,16 +205,6 @@
    "source": "U.S. Department of Labor news",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "Troops’ pay raises outlined as Congress debates budget | Headlines",
-   "url": "https://www.militarytimes.com/video/2026/12/11/troops-pay-raises-outlined-as-congress-debates-budget-headlines/",
-   "date": "2026-12-11",
-   "source": "Military Times",
-   "kind": "news",
-   "tags": [
-    "military"
-   ]
   },
   {
    "title": "How Americans use search engines to get news",
@@ -593,23 +583,13 @@
     "college",
     "technical"
    ]
-  },
-  {
-   "title": "Who’s Borrowing and Lending in Repo Markets?",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/whos-borrowing-and-lending-in-repo-markets/",
-   "date": "2026-09-28",
-   "source": "NY Fed: Liberty Street Economics",
-   "kind": "research",
-   "tags": [
-    "technical"
-   ]
   }
  ],
  "sources": [
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "name": "Indeed Hiring Lab",
@@ -634,7 +614,7 @@
   {
    "name": "Military Times",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "Military.com",
