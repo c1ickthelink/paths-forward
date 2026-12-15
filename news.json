@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:29+00:00",
+ "updated": "2026-12-15T08:40+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,34 @@
    "pinned": true
   },
   {
+   "title": "When Flood Insurance Prices Reflect Risk, Who Stays Covered?",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/when-flood-insurance-prices-reflect-risk-who-stays-covered/",
+   "date": "2026-12-14",
+   "source": "NY Fed: Liberty Street Economics",
+   "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "Striking Findings From 2026",
+   "url": "https://www.pewresearch.org/short-reads/2026/12/14/striking-findings-from-2026/",
+   "date": "2026-12-14",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "title": "US Department of Labor announces availability of $65M in grants to help community colleges build Workforce Pell programs",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261214",
+   "date": "2026-12-14",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "college"
+   ]
+  },
+  {
    "title": "The Immigrant Optimism Premium Fades",
    "url": "https://hiringlab.indeed.com/2026/12/11/the-immigrant-optimism-premium-fades/",
    "date": "2026-12-11",
@@ -233,6 +261,16 @@
    "tags": []
   },
   {
+   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
+   "date": "2026-12-10",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "work"
+   ]
+  },
+  {
    "title": "Unemployment Insurance Weekly Claims Report",
    "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
    "date": "2026-12-10",
@@ -256,26 +294,6 @@
    "kind": "data",
    "tags": [
     "work"
-   ]
-  },
-  {
-   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "work"
-   ]
-  },
-  {
-   "title": "Congress Proposes Two-Tier Military Pay Raises in Latest 2027 Defense Bills",
-   "url": "https://www.military.com/congress-proposes-two-tier-military-pay-raises-in-latest-2027-defense-bills",
-   "date": "2026-12-10",
-   "source": "Military.com",
-   "kind": "news",
-   "tags": [
-    "military"
    ]
   },
   {
@@ -333,16 +351,6 @@
    "source": "Indeed Hiring Lab",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "Secretary Sonderling statement on November jobs report",
-   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261204",
-   "date": "2026-12-04",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "technical"
-   ]
   },
   {
    "title": "Indeed Hiring Lab and the World Economic Forum: Employers Are Offering More Training, but Not for Those Who May Need It Most",
@@ -482,16 +490,6 @@
    ]
   },
   {
-   "title": "Key Facts About U.S. Data Centers",
-   "url": "https://www.pewresearch.org/short-reads/2026/11/11/key-facts-about-us-data-centers/",
-   "date": "2026-11-11",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "How Do Banking Supervisors Deal with Failing Banks?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/how-do-banking-supervisors-deal-with-failing-banks/",
    "date": "2026-11-02",
@@ -568,7 +566,7 @@
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "name": "Indeed Hiring Lab",
@@ -598,7 +596,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "Air & Space Forces Magazine",
