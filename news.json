@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:02+00:00",
+ "updated": "2026-12-16T20:18+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,37 @@
    "pinned": true
   },
   {
+   "title": "AI Exposure and the Rise of Labor Market Pessimism",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+   "date": "2026-12-16",
+   "source": "NY Fed: Liberty Street Economics",
+   "kind": "research",
+   "tags": [
+    "college",
+    "ai"
+   ]
+  },
+  {
+   "title": "“Classic” Benefits Remain a Strong Draw for Job Seekers Across Ages",
+   "url": "https://hiringlab.indeed.com/2026/12/16/classic-benefits-remain-a-strong-draw-for-job-seekers-across-ages/",
+   "date": "2026-12-16",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "US Department of Labor, White House Super Intelligence Force launch SI Workforce Hub",
+   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261216",
+   "date": "2026-12-16",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "college",
+    "work",
+    "entrepreneurship"
+   ]
+  },
+  {
    "title": "A Novel Way to Recover the Equity Term Structure",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/a-novel-way-to-recover-the-equity-term-structure/",
    "date": "2026-12-15",
@@ -288,8 +319,8 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
    "date": "2026-12-10",
    "source": "U.S. Department of Labor news",
    "kind": "data",
@@ -314,8 +345,8 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
+   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
    "date": "2026-12-10",
    "source": "U.S. Department of Labor news",
    "kind": "data",
@@ -471,14 +502,6 @@
    "tags": []
   },
   {
-   "title": "Gen Z at Work: They’re Here, They’re (Surprisingly) Positive, and They’re Different",
-   "url": "https://hiringlab.indeed.com/2026/11/18/gen-z-at-work/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "Can Workers Predict Job Finding and Job Loss?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
    "date": "2026-11-16",
@@ -563,7 +586,7 @@
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "name": "Indeed Hiring Lab",
@@ -583,7 +606,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "name": "Military Times",
