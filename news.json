@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:40+00:00",
+ "updated": "2026-12-16T05:02+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,33 @@
    "pinned": true
   },
   {
+   "title": "A Novel Way to Recover the Equity Term Structure",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/a-novel-way-to-recover-the-equity-term-structure/",
+   "date": "2026-12-15",
+   "source": "NY Fed: Liberty Street Economics",
+   "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "US Seasonal Hiring Reaches Highest Peak Since 2022",
+   "url": "https://hiringlab.indeed.com/2026/12/15/us-seasonal-hiring-reaches-highest-peak-since-2022/",
+   "date": "2026-12-15",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "US Department of Labor launches workforce development pilot tool to provide personalized career transition support for service members and veterans",
+   "url": "http://www.dol.gov/newsroom/releases/vets/vets20261215",
+   "date": "2026-12-15",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "apprenticeship",
+    "military"
+   ]
+  },
+  {
    "title": "When Flood Insurance Prices Reflect Risk, Who Stays Covered?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/when-flood-insurance-prices-reflect-risk-who-stays-covered/",
    "date": "2026-12-14",
@@ -261,8 +288,8 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
+   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
    "date": "2026-12-10",
    "source": "U.S. Department of Labor news",
    "kind": "data",
@@ -287,8 +314,8 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
    "date": "2026-12-10",
    "source": "U.S. Department of Labor news",
    "kind": "data",
@@ -332,16 +359,6 @@
    "kind": "research",
    "tags": [
     "ai"
-   ]
-  },
-  {
-   "title": "US Department of Labor recovers $414K in back wages for 110 employees denied full pay by Oklahoma City-based jewelry retailer",
-   "url": "http://www.dol.gov/newsroom/releases/whd/whd20261207",
-   "date": "2026-12-07",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "work"
    ]
   },
   {
@@ -462,16 +479,6 @@
    "tags": []
   },
   {
-   "title": "There is no AI Jobpocalypse, but plenty of AI-nxiety",
-   "url": "https://hiringlab.indeed.com/2026/11/18/there-is-no-ai-jobpocalypse/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "Can Workers Predict Job Finding and Job Loss?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
    "date": "2026-11-16",
@@ -549,16 +556,6 @@
    "kind": "research",
    "tags": [
     "work"
-   ]
-  },
-  {
-   "title": "Navigating Geoeconomic Risk in the U.S. Stock Market",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/navigating-geoeconomic-risk-in-the-u-s-stock-market/",
-   "date": "2026-10-01",
-   "source": "NY Fed: Liberty Street Economics",
-   "kind": "research",
-   "tags": [
-    "technical"
    ]
   }
  ],
