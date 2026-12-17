@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:18+00:00",
+ "updated": "2026-12-17T17:13+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -189,6 +189,22 @@
    ],
    "note": "Why recruiting rebounded, including a weaker youth job market, and why the Army says most young people can't qualify to serve.",
    "pinned": true
+  },
+  {
+   "title": "Almost a Quarter of American Workers Couldn’t Cover a Month of Expenses if They Lost Their Job",
+   "url": "https://hiringlab.indeed.com/2026/12/17/american-workers-job-loss-expenses/",
+   "date": "2026-12-17",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
+   "tags": []
+  },
+  {
+   "title": "Stay-at-home moms and dads in America",
+   "url": "https://www.pewresearch.org/newsletter/social-and-demographic-trends/sdt-december-2026-newsletter/",
+   "date": "2026-12-17",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": []
   },
   {
    "title": "AI Exposure and the Rise of Labor Market Pessimism",
@@ -494,30 +510,12 @@
    "tags": []
   },
   {
-   "title": "A National Market, Shaped by Local Dynamics",
-   "url": "https://hiringlab.indeed.com/2026/11/18/a-national-market-shaped-by-local-dynamics/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "Can Workers Predict Job Finding and Job Loss?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
    "date": "2026-11-16",
    "source": "NY Fed: Liberty Street Economics",
    "kind": "research",
    "tags": []
-  },
-  {
-   "title": "Expert Brief: Public Opinion on AI in Healthcare",
-   "url": "https://www.pewresearch.org/2026/11/11/expert-brief-public-opinion-on-ai-in-healthcare/",
-   "date": "2026-11-11",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
   },
   {
    "title": "How Do Banking Supervisors Deal with Failing Banks?",
