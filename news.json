@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:13+00:00",
+ "updated": "2026-12-18T16:47+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,38 @@
    "pinned": true
   },
   {
+   "title": "What We Learned About AI in 2026",
+   "url": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+   "date": "2026-12-18",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "title": "TCSG and Positive Athlete Announce Strategic Partnership for 2026-2027 School Year",
+   "url": "https://www.tcsg.edu/tcsg-and-positive-athlete-announce-strategic-partnership-for-2026-2027-school-year/",
+   "date": "2026-12-18",
+   "source": "Technical College System of Georgia",
+   "kind": "georgia",
+   "tags": [
+    "college",
+    "technical"
+   ]
+  },
+  {
+   "title": "Another NDAA Vote Fails, Policy Bill May Slip to Next Congress",
+   "url": "https://www.airandspaceforces.com/ndaa-vote-fails-congress-policy-bill-2027/",
+   "date": "2026-12-18",
+   "source": "Air & Space Forces Magazine",
+   "kind": "news",
+   "tags": [
+    "technical",
+    "military"
+   ]
+  },
+  {
    "title": "Almost a Quarter of American Workers Couldn’t Cover a Month of Expenses if They Lost Their Job",
    "url": "https://hiringlab.indeed.com/2026/12/17/american-workers-job-loss-expenses/",
    "date": "2026-12-17",
@@ -204,6 +236,14 @@
    "date": "2026-12-17",
    "source": "Pew Research Center",
    "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261217",
+   "date": "2026-12-17",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
    "tags": []
   },
   {
@@ -335,24 +375,6 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-0",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "work"
-   ]
-  },
-  {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
    "url": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
    "date": "2026-12-10",
@@ -361,14 +383,12 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
    "date": "2026-12-10",
    "source": "U.S. Department of Labor news",
    "kind": "data",
-   "tags": [
-    "work"
-   ]
+   "tags": []
   },
   {
    "title": "December 2026 FOMC Reaction: A Long Road Back to Price Stability",
@@ -492,16 +512,6 @@
    ]
   },
   {
-   "title": "Women, work and caregiving",
-   "url": "https://www.pewresearch.org/newsletter/social-and-demographic-trends/sdt-november-2026-newsletter/",
-   "date": "2026-11-19",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "A Restless Labor Market Antsy to Move Again",
    "url": "https://hiringlab.indeed.com/2026/11/18/a-restless-labor-market/",
    "date": "2026-11-18",
@@ -599,12 +609,12 @@
   {
    "name": "Technical College System of Georgia",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 8
+   "count": 7
   },
   {
    "name": "Military Times",
@@ -619,7 +629,7 @@
   {
    "name": "Air & Space Forces Magazine",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "New America",
