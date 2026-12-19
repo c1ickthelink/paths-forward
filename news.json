@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:47+00:00",
+ "updated": "2026-12-19T15:54+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,26 @@
    "pinned": true
   },
   {
+   "title": "🤖 What we learned about AI this year",
+   "url": "https://www.pewresearch.org/newsletter/weekly-roundup/weekly-12-19-26/",
+   "date": "2026-12-19",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "title": "Americans’ views of AI turned more negative in 2026",
+   "url": "https://www.pewresearch.org/newsletter/internet-science-and-tech/americans-views-of-ai-turned-more-negative-in-2026/",
+   "date": "2026-12-18",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
    "title": "What We Learned About AI in 2026",
    "url": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
    "date": "2026-12-18",
@@ -375,14 +395,6 @@
    "tags": []
   },
   {
-   "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
-   "url": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "Unemployment Insurance Weekly Claims Report",
    "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
    "date": "2026-12-10",
@@ -492,26 +504,6 @@
    "tags": []
   },
   {
-   "title": "McClatchy turns to AI after local newspaper layoffs",
-   "url": "https://www.pewresearch.org/newsletter/the-briefing/the-briefing-11-19-2026/",
-   "date": "2026-11-19",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
-   "title": "Can AI Stand In for Human Survey-Takers?",
-   "url": "https://www.pewresearch.org/newsletter/methods-and-innovation/methods-innovation-newsletter-nov-2026/",
-   "date": "2026-11-19",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "A Restless Labor Market Antsy to Move Again",
    "url": "https://hiringlab.indeed.com/2026/11/18/a-restless-labor-market/",
    "date": "2026-11-18",
@@ -614,7 +606,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 7
+   "count": 6
   },
   {
    "name": "Military Times",
