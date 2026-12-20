@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:54+00:00",
+ "updated": "2026-12-20T16:09+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -570,23 +570,13 @@
     "entrepreneurship",
     "ai"
    ]
-  },
-  {
-   "title": "How Fast Do Tariffs Pass Through into Consumer Prices?",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/how-fast-do-tariffs-pass-through-into-consumer-prices/",
-   "date": "2026-10-06",
-   "source": "NY Fed: Liberty Street Economics",
-   "kind": "research",
-   "tags": [
-    "work"
-   ]
   }
  ],
  "sources": [
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "name": "Indeed Hiring Lab",
