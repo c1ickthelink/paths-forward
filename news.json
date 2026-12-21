@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:09+00:00",
+ "updated": "2026-12-21T20:15+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -189,6 +189,27 @@
    ],
    "note": "Why recruiting rebounded, including a weaker youth job market, and why the Army says most young people can't qualify to serve.",
    "pinned": true
+  },
+  {
+   "title": "Defense bill stalls in Senate, leaving it for Democratic-controlled Congress",
+   "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/21/defense-bill-stalls-in-senate-leaving-it-for-democratic-controlled-congress/",
+   "date": "2026-12-21",
+   "source": "Military Times",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
+   "title": "Tech Companies Claim Russia Used US AI Tools to Trick Foreigners Into Joining Ukraine War",
+   "url": "https://www.military.com/tech-companies-claim-russia-used-us-ai-tools-to-trick-foreigners-into-joining-ukraine-war",
+   "date": "2026-12-21",
+   "source": "Military.com",
+   "kind": "news",
+   "tags": [
+    "military",
+    "ai"
+   ]
   },
   {
    "title": "🤖 What we learned about AI this year",
@@ -395,14 +416,6 @@
    "tags": []
   },
   {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
-   "date": "2026-12-10",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": []
-  },
-  {
    "title": "December 2026 FOMC Reaction: A Long Road Back to Price Stability",
    "url": "https://hiringlab.indeed.com/2026/12/09/december-2026-fomc-reaction/",
    "date": "2026-12-09",
@@ -596,17 +609,17 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "Military Times",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Military.com",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Air & Space Forces Magazine",
