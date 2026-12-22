@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:15+00:00",
+ "updated": "2026-12-22T17:58+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,23 +191,22 @@
    "pinned": true
   },
   {
-   "title": "Defense bill stalls in Senate, leaving it for Democratic-controlled Congress",
-   "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/21/defense-bill-stalls-in-senate-leaving-it-for-democratic-controlled-congress/",
-   "date": "2026-12-21",
-   "source": "Military Times",
-   "kind": "news",
+   "title": "US Labor Market Snapshot — December 2026",
+   "url": "https://hiringlab.indeed.com/2026/12/22/us-labor-market-snapshot-december-2026/",
+   "date": "2026-12-22",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
    "tags": [
-    "military"
+    "work"
    ]
   },
   {
-   "title": "Tech Companies Claim Russia Used US AI Tools to Trick Foreigners Into Joining Ukraine War",
-   "url": "https://www.military.com/tech-companies-claim-russia-used-us-ai-tools-to-trick-foreigners-into-joining-ukraine-war",
-   "date": "2026-12-21",
-   "source": "Military.com",
-   "kind": "news",
+   "title": "Two Workforces, One Year Later: AI Use Is Spreading, So Are Expectations and Concerns",
+   "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+   "date": "2026-12-22",
+   "source": "Indeed Hiring Lab",
+   "kind": "data",
    "tags": [
-    "military",
     "ai"
    ]
   },
@@ -489,16 +488,6 @@
    ]
   },
   {
-   "title": "US Labor Market Snapshot — November 2026",
-   "url": "https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/",
-   "date": "2026-11-24",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": [
-    "work"
-   ]
-  },
-  {
    "title": "Can AI Research Tools Help Code Data About Restrictions on Religion?",
    "url": "https://www.pewresearch.org/decoded/2026/11/24/can-ai-research-tools-help-code-data-about-restrictions-on-religion/",
    "date": "2026-11-24",
@@ -514,14 +503,6 @@
    "date": "2026-11-23",
    "source": "NY Fed: Liberty Street Economics",
    "kind": "research",
-   "tags": []
-  },
-  {
-   "title": "A Restless Labor Market Antsy to Move Again",
-   "url": "https://hiringlab.indeed.com/2026/11/18/a-restless-labor-market/",
-   "date": "2026-11-18",
-   "source": "Indeed Hiring Lab",
-   "kind": "data",
    "tags": []
   },
   {
@@ -572,24 +553,13 @@
     "technical",
     "ai"
    ]
-  },
-  {
-   "title": "AI Adoption and Employment Expectations: Evidence from a Survey of Small Business Owners",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/ai-adoption-and-employment-expectations-evidence-from-a-survey-of-small-business-owners/",
-   "date": "2026-10-08",
-   "source": "NY Fed: Liberty Street Economics",
-   "kind": "research",
-   "tags": [
-    "entrepreneurship",
-    "ai"
-   ]
   }
  ],
  "sources": [
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "name": "Indeed Hiring Lab",
@@ -614,12 +584,12 @@
   {
    "name": "Military Times",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "Military.com",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "Air & Space Forces Magazine",
