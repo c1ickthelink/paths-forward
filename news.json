@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:58+00:00",
+ "updated": "2026-12-23T17:54+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,24 @@
    "pinned": true
   },
   {
+   "title": "Who Pays, Who Gains: Our Top Five Posts of 2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/who-pays-who-gains-our-top-five-posts-of-2026/",
+   "date": "2026-12-23",
+   "source": "NY Fed: Liberty Street Economics",
+   "kind": "research",
+   "tags": []
+  },
+  {
+   "title": "Thailand Seeks Russia’s Help Tracing 39 Thais Reportedly Lured into Ukraine War",
+   "url": "https://www.military.com/video/thailand-seeks-russia-s-help-tracing-39-thais-reportedly-lured-into-ukraine-war",
+   "date": "2026-12-23",
+   "source": "Military.com",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
    "title": "US Labor Market Snapshot — December 2026",
    "url": "https://hiringlab.indeed.com/2026/12/22/us-labor-market-snapshot-december-2026/",
    "date": "2026-12-22",
@@ -208,6 +226,27 @@
    "kind": "data",
    "tags": [
     "ai"
+   ]
+  },
+  {
+   "title": "US Labor Department cites Illinois plumbing contractor for willfully, repeatedly exposing workers to trenching hazards",
+   "url": "http://www.dol.gov/newsroom/releases/osha/osha20261222",
+   "date": "2026-12-22",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "technical"
+   ]
+  },
+  {
+   "title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261222",
+   "date": "2026-12-22",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "technical",
+    "apprenticeship"
    ]
   },
   {
@@ -249,17 +288,6 @@
    "tags": [
     "college",
     "technical"
-   ]
-  },
-  {
-   "title": "Another NDAA Vote Fails, Policy Bill May Slip to Next Congress",
-   "url": "https://www.airandspaceforces.com/ndaa-vote-fails-congress-policy-bill-2027/",
-   "date": "2026-12-18",
-   "source": "Air & Space Forces Magazine",
-   "kind": "news",
-   "tags": [
-    "technical",
-    "military"
    ]
   },
   {
@@ -377,14 +405,6 @@
    "url": "https://hiringlab.indeed.com/2026/12/11/the-immigrant-optimism-premium-fades/",
    "date": "2026-12-11",
    "source": "Indeed Hiring Lab",
-   "kind": "data",
-   "tags": []
-  },
-  {
-   "title": "US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems",
-   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261211-0",
-   "date": "2026-12-11",
-   "source": "U.S. Department of Labor news",
    "kind": "data",
    "tags": []
   },
@@ -559,7 +579,7 @@
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "name": "Indeed Hiring Lab",
@@ -579,7 +599,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "Military Times",
@@ -589,12 +609,12 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Air & Space Forces Magazine",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "name": "New America",
