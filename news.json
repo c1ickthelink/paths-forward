@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:54+00:00",
+ "updated": "2026-12-24T17:45+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -199,6 +199,24 @@
    "tags": []
   },
   {
+   "title": "China’s Shrinking Population and the Global Religious Landscape",
+   "url": "https://www.pewresearch.org/newsletter/religion-weekly/religion-weekly-update-dec-23-2026/",
+   "date": "2026-12-23",
+   "source": "Pew Research Center",
+   "kind": "research",
+   "tags": [
+    "college"
+   ]
+  },
+  {
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261223",
+   "date": "2026-12-23",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
    "title": "Thailand Seeks Russia’s Help Tracing 39 Thais Reportedly Lured into Ukraine War",
    "url": "https://www.military.com/video/thailand-seeks-russia-s-help-tracing-39-thais-reportedly-lured-into-ukraine-war",
    "date": "2026-12-23",
@@ -362,17 +380,6 @@
    "tags": []
   },
   {
-   "title": "US Department of Labor launches workforce development pilot tool to provide personalized career transition support for service members and veterans",
-   "url": "http://www.dol.gov/newsroom/releases/vets/vets20261215",
-   "date": "2026-12-15",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "apprenticeship",
-    "military"
-   ]
-  },
-  {
    "title": "When Flood Insurance Prices Reflect Risk, Who Stays Covered?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/when-flood-insurance-prices-reflect-risk-who-stays-covered/",
    "date": "2026-12-14",
@@ -388,16 +395,6 @@
    "kind": "research",
    "tags": [
     "ai"
-   ]
-  },
-  {
-   "title": "US Department of Labor announces availability of $65M in grants to help community colleges build Workforce Pell programs",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261214",
-   "date": "2026-12-14",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "college"
    ]
   },
   {
@@ -508,16 +505,6 @@
    ]
   },
   {
-   "title": "Can AI Research Tools Help Code Data About Restrictions on Religion?",
-   "url": "https://www.pewresearch.org/decoded/2026/11/24/can-ai-research-tools-help-code-data-about-restrictions-on-religion/",
-   "date": "2026-11-24",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "What Do Foreign Trends Tell Us About Future U.S. Labor Force Dynamics?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/what-do-foreign-trends-tell-us-about-future-u-s-labor-force-dynamics/",
    "date": "2026-11-23",
@@ -599,7 +586,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "Military Times",
