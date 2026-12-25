@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:45+00:00",
+ "updated": "2026-12-25T17:46+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -189,6 +189,16 @@
    ],
    "note": "Why recruiting rebounded, including a weaker youth job market, and why the Army says most young people can't qualify to serve.",
    "pinned": true
+  },
+  {
+   "title": "Troops' 2027 Raise Could Range From 3.6% to 7%: What's Happening With Pay, BAH",
+   "url": "https://www.military.com/troops-2027-raise-could-range-from-3-to-7-whats-happening-with-basic-pay-bah",
+   "date": "2026-12-24",
+   "source": "Military.com",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
   },
   {
    "title": "Who Pays, Who Gains: Our Top Five Posts of 2026",
@@ -596,7 +606,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "name": "Air & Space Forces Magazine",
