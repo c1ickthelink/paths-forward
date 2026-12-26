@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:46+00:00",
+ "updated": "2026-12-26T16:52+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,13 +191,13 @@
    "pinned": true
   },
   {
-   "title": "Troops' 2027 Raise Could Range From 3.6% to 7%: What's Happening With Pay, BAH",
-   "url": "https://www.military.com/troops-2027-raise-could-range-from-3-to-7-whats-happening-with-basic-pay-bah",
-   "date": "2026-12-24",
-   "source": "Military.com",
-   "kind": "news",
+   "title": "⚡Striking findings from 2026",
+   "url": "https://www.pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings/",
+   "date": "2026-12-26",
+   "source": "Pew Research Center",
+   "kind": "research",
    "tags": [
-    "military"
+    "ai"
    ]
   },
   {
@@ -225,16 +225,6 @@
    "source": "U.S. Department of Labor news",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "Thailand Seeks Russia’s Help Tracing 39 Thais Reportedly Lured into Ukraine War",
-   "url": "https://www.military.com/video/thailand-seeks-russia-s-help-tracing-39-thais-reportedly-lured-into-ukraine-war",
-   "date": "2026-12-23",
-   "source": "Military.com",
-   "kind": "news",
-   "tags": [
-    "military"
-   ]
   },
   {
    "title": "US Labor Market Snapshot — December 2026",
@@ -305,17 +295,6 @@
    "kind": "research",
    "tags": [
     "ai"
-   ]
-  },
-  {
-   "title": "TCSG and Positive Athlete Announce Strategic Partnership for 2026-2027 School Year",
-   "url": "https://www.tcsg.edu/tcsg-and-positive-athlete-announce-strategic-partnership-for-2026-2027-school-year/",
-   "date": "2026-12-18",
-   "source": "Technical College System of Georgia",
-   "kind": "georgia",
-   "tags": [
-    "college",
-    "technical"
    ]
   },
   {
@@ -470,16 +449,6 @@
    ]
   },
   {
-   "title": "The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025",
-   "url": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/",
-   "date": "2026-12-07",
-   "source": "Pew Research Center",
-   "kind": "research",
-   "tags": [
-    "ai"
-   ]
-  },
-  {
    "title": "November 2026 Jobs Report: Stable for Workers, Stuck for Seekers",
    "url": "https://hiringlab.indeed.com/2026/12/04/november-2026-jobs-report/",
    "date": "2026-12-04",
@@ -502,17 +471,6 @@
    "source": "Indeed Hiring Lab",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "Amazon and TCSG Foundation Expand Workforce Opportunity for Georgians at All 22 Technical Colleges",
-   "url": "https://www.tcsg.edu/amazon-and-tcsg-foundation-expand-workforce-opportunity-for-georgians-at-all-22-technical-colleges/",
-   "date": "2026-12-01",
-   "source": "Technical College System of Georgia",
-   "kind": "georgia",
-   "tags": [
-    "college",
-    "technical"
-   ]
   },
   {
    "title": "What Do Foreign Trends Tell Us About Future U.S. Labor Force Dynamics?",
@@ -590,8 +548,8 @@
   },
   {
    "name": "Technical College System of Georgia",
-   "ok": true,
-   "count": 2
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "name": "U.S. Department of Labor news",
@@ -606,7 +564,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 2
+   "count": 0
   },
   {
    "name": "Air & Space Forces Magazine",
