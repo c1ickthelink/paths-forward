@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:52+00:00",
+ "updated": "2026-12-27T17:23+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -298,6 +298,17 @@
    ]
   },
   {
+   "title": "TCSG and Positive Athlete Announce Strategic Partnership for 2026-2027 School Year",
+   "url": "https://www.tcsg.edu/tcsg-and-positive-athlete-announce-strategic-partnership-for-2026-2027-school-year/",
+   "date": "2026-12-18",
+   "source": "Technical College System of Georgia",
+   "kind": "georgia",
+   "tags": [
+    "college",
+    "technical"
+   ]
+  },
+  {
    "title": "Almost a Quarter of American Workers Couldn’t Cover a Month of Expenses if They Lost Their Job",
    "url": "https://hiringlab.indeed.com/2026/12/17/american-workers-job-loss-expenses/",
    "date": "2026-12-17",
@@ -473,6 +484,17 @@
    "tags": []
   },
   {
+   "title": "Amazon and TCSG Foundation Expand Workforce Opportunity for Georgians at All 22 Technical Colleges",
+   "url": "https://www.tcsg.edu/amazon-and-tcsg-foundation-expand-workforce-opportunity-for-georgians-at-all-22-technical-colleges/",
+   "date": "2026-12-01",
+   "source": "Technical College System of Georgia",
+   "kind": "georgia",
+   "tags": [
+    "college",
+    "technical"
+   ]
+  },
+  {
    "title": "What Do Foreign Trends Tell Us About Future U.S. Labor Force Dynamics?",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/what-do-foreign-trends-tell-us-about-future-u-s-labor-force-dynamics/",
    "date": "2026-11-23",
@@ -548,8 +570,8 @@
   },
   {
    "name": "Technical College System of Georgia",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "count": 2
   },
   {
    "name": "U.S. Department of Labor news",
