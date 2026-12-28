@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:23+00:00",
+ "updated": "2026-12-28T21:30+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,29 @@
    "pinned": true
   },
   {
+   "title": "US Department of Labor applauds President Trump’s action to protect American workers from corporate offshoring of white-collar jobs",
+   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261228",
+   "date": "2026-12-28",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "technical",
+    "military",
+    "work"
+   ]
+  },
+  {
+   "title": "US Department of Labor announces final rule to clarify joint employer status under federal wage, hour laws",
+   "url": "http://www.dol.gov/newsroom/releases/whd/whd20261228",
+   "date": "2026-12-28",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "work",
+    "entrepreneurship"
+   ]
+  },
+  {
    "title": "⚡Striking findings from 2026",
    "url": "https://www.pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings/",
    "date": "2026-12-26",
@@ -350,18 +373,6 @@
    "source": "Indeed Hiring Lab",
    "kind": "data",
    "tags": []
-  },
-  {
-   "title": "US Department of Labor, White House Super Intelligence Force launch SI Workforce Hub",
-   "url": "http://www.dol.gov/newsroom/releases/osec/osec20261216",
-   "date": "2026-12-16",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "college",
-    "work",
-    "entrepreneurship"
-   ]
   },
   {
    "title": "A Novel Way to Recover the Equity Term Structure",
@@ -539,24 +550,13 @@
    "tags": [
     "technical"
    ]
-  },
-  {
-   "title": "Has the AI Boom Impacted the U.S. Current Account?",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/has-the-ai-boom-impacted-the-u-s-current-account/",
-   "date": "2026-10-14",
-   "source": "NY Fed: Liberty Street Economics",
-   "kind": "research",
-   "tags": [
-    "technical",
-    "ai"
-   ]
   }
  ],
  "sources": [
   {
    "name": "NY Fed: Liberty Street Economics",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "name": "Indeed Hiring Lab",
@@ -576,7 +576,7 @@
   {
    "name": "U.S. Department of Labor news",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "Military Times",
