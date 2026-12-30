@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:50+00:00",
+ "updated": "2026-12-30T23:07+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,16 @@
    "pinned": true
   },
   {
+   "title": "US Department of Labor awards $2M to provide employment, training to individuals displaced by layoffs, plant closures in Massachusetts",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261230",
+   "date": "2026-12-30",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": [
+    "technical"
+   ]
+  },
+  {
    "title": "US Department of Labor applauds President Trump’s action to protect American workers from corporate offshoring of white-collar jobs",
    "url": "http://www.dol.gov/newsroom/releases/osec/osec20261228",
    "date": "2026-12-28",
@@ -345,14 +355,6 @@
    "date": "2026-12-17",
    "source": "Pew Research Center",
    "kind": "research",
-   "tags": []
-  },
-  {
-   "title": "Unemployment Insurance Weekly Claims Report",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261217",
-   "date": "2026-12-17",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
    "tags": []
   },
   {
