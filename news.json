@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:46+00:00",
+ "updated": "2027-01-01T18:52+00:00",
  "items": [
   {
    "title": "The Labor Market for Recent College Graduates",
@@ -191,6 +191,24 @@
    "pinned": true
   },
   {
+   "title": "Military Pay Raise for 2027 Set to Take Effect, but Troops Still Don't Know by How Much",
+   "url": "https://www.military.com/military-pay-raise-for-2027-set-to-take-effect-but-troops-still-dont-know-how-much",
+   "date": "2027-01-01",
+   "source": "Military.com",
+   "kind": "news",
+   "tags": [
+    "military"
+   ]
+  },
+  {
+   "title": "Unemployment Insurance Weekly Claims Report",
+   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261231",
+   "date": "2026-12-31",
+   "source": "U.S. Department of Labor news",
+   "kind": "data",
+   "tags": []
+  },
+  {
    "title": "US Department of Labor awards $2M to provide employment, training to individuals displaced by layoffs, plant closures in Massachusetts",
    "url": "http://www.dol.gov/newsroom/releases/eta/eta20261230",
    "date": "2026-12-30",
@@ -287,17 +305,6 @@
    "kind": "data",
    "tags": [
     "technical"
-   ]
-  },
-  {
-   "title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261222",
-   "date": "2026-12-22",
-   "source": "U.S. Department of Labor news",
-   "kind": "data",
-   "tags": [
-    "technical",
-    "apprenticeship"
    ]
   },
   {
@@ -578,7 +585,7 @@
   {
    "name": "Military.com",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "Air & Space Forces Magazine",
